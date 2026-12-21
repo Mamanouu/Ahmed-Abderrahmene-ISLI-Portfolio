@@ -71,7 +71,7 @@
         </div>
         <h3 class="mission__title">${t(p.title)}</h3>
         <p class="mission__outcome">${t(p.outcome)}</p>
-        <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${fmt(r.v)}</b></div>`).join('')}</div>
+        <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${t(r.v)}</b></div>`).join('')}</div>
         <div class="chips">${p.stack.map(s => `<span class="chip">${fmt(s)}</span>`).join('')}</div>
         <button class="btn btn--red mission__cta" type="button" data-open="${i}">${t({ en: 'Case study', fr: 'Étude de cas' })} <span aria-hidden="true">→</span></button>
       </div>`;
@@ -182,7 +182,7 @@
       <h2 class="m-title" id="mTitle">${t(p.title)}</h2>
       <p class="mission__outcome">${t(p.outcome)}</p>
       ${p.image ? `<img class="m-img" src="${esc(p.image)}" alt="">` : ''}
-      <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${fmt(r.v)}</b></div>`).join('')}</div>
+      <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${t(r.v)}</b></div>`).join('')}</div>
       ${SECT.map(([k, a, b]) => `<div class="sector"><div class="sector__k">${t(a)}<br>${t(b)}<i></i></div><p>${t(p.sectors[k])}</p></div>`).join('')}
       <div class="sector"><div class="sector__k">${t({ en: 'Files', fr: 'Fichiers' })}<i></i></div>
         <div class="m-links">${(p.links || []).map(l => proofBtn(l.href, l.label)).join('')}</div></div>`;

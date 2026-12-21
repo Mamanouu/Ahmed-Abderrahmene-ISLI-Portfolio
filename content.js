@@ -31,69 +31,94 @@ window.CONTENT = {
   projects: [
     {
       domain: 'AIR',
-      cat: { en: 'Mechanism · CAD · Strength', fr: 'Mécanisme · CAO · RDM' },
-      status: 'planned',
-      image: 'assets/projects/mission-01.svg',
-      title: { en: '[Project title]', fr: '[Titre du projet]' },
-      outcome: { en: '[One sentence with a number. e.g. Sized a [part] for [x] kN with MS = [x].]', fr: '[Une phrase avec un chiffre. ex. Dimensionné une [pièce] pour [x] kN avec MS = [x].]' },
+      cat: { en: 'Embedded · Telemetry · Ground station', fr: 'Embarqué · Télémesure · Station sol' },
+      status: 'done',
+      image: 'assets/projects/rocket-avionics-bay.png',
+      title: { en: 'Competition rocket avionics & ground station', fr: 'Avionique et station sol pour fusée de compétition' },
+      outcome: { en: 'Built the onboard flight computer software (C++) and the ground control station (Python/C++) of a competition scientific rocket.', fr: 'Logiciel du calculateur de vol embarqué (C++) et station de contrôle au sol (Python/C++) d\'une fusée scientifique de compétition.' },
       readout: [
-        { k: { en: 'Mass', fr: 'Masse' }, v: '[x] g' },
-        { k: { en: 'Min. margin', fr: 'Marge min.' }, v: '[x]' },
-        { k: { en: 'Max load', fr: 'Charge max' }, v: '[x] kN' }
+        { k: { en: 'Period', fr: 'Période' }, v: { en: 'Sep 2024 – Jun 2025', fr: 'Sept. 2024 – juin 2025' } },
+        { k: { en: 'Onboard', fr: 'Embarqué' }, v: 'C++' },
+        { k: { en: 'Ground', fr: 'Sol' }, v: 'Python · C++' }
       ],
-      stack: ['[CATIA V5]', '[Python]', '[RDM]'],
+      stack: ['C++', 'Python', 'Embedded', 'Telemetry', 'IMU', 'GPS'],
       sectors: {
-        brief: { en: '[Requirements: what had to be designed, load cases, space, mass, material, standards.]', fr: '[Cahier des charges : quoi concevoir, cas de charge, encombrement, masse, matériau, normes.]' },
-        method: { en: '[Method and governing equations: e.g. σ = M·y / I, MS = σ_allow / σ − 1.]', fr: '[Méthode et équations : ex. σ = M·y / I, MS = σ_adm / σ − 1.]' },
-        results: { en: '[Key results and how you checked them (hand calc vs FEA, etc.).]', fr: '[Résultats clés et comment ils ont été vérifiés (calcul main vs EF, etc.).]' },
-        next: { en: '[What you would improve next time.]', fr: '[Ce que tu améliorerais la prochaine fois.]' }
+        brief: { en: 'Design a complete avionics system and a ground control station for a competition scientific rocket: onboard flight computer software, data acquisition, wireless link to the ground, mission monitoring. [Competition name, team size and my role]', fr: 'Concevoir un système avionique complet et une station de contrôle au sol pour une fusée scientifique de compétition : logiciel du calculateur de vol, acquisition de données, liaison sans fil vers le sol, suivi de mission. [Nom de la compétition, taille de l\'équipe et mon rôle]' },
+        method: { en: 'Embedded C++ on the flight computer for telemetry acquisition, real-time sensor processing (IMU, GPS), flight state estimation and wireless communication. Python/C++ ground station for mission monitoring and live data visualisation, housed in a dedicated box.', fr: 'C++ embarqué sur le calculateur pour l\'acquisition de télémesure, le traitement temps réel des capteurs (IMU, GPS), l\'estimation de l\'état de vol et la communication sans fil. Station sol Python/C++ pour le suivi de mission et la visualisation des données en direct, intégrée dans un boîtier dédié.' },
+        results: { en: '[Flight / test results: data rate, link range, apogee, what worked]', fr: '[Résultats de vol / essais : débit, portée de la liaison, apogée, ce qui a marché]' },
+        next: { en: '[What I would improve next time]', fr: '[Ce que j\'améliorerais la prochaine fois]' }
       },
       links: [
-        { label: 'GitHub', href: 'https://github.com/your-username/your-repo' },
-        { label: { en: 'Calc note (PDF)', fr: 'Note de calcul (PDF)' }, href: '' } // e.g. 'assets/projects/p1-calc-note.pdf'
+        { label: 'GitHub', href: 'https://github.com/Mamanouu/Scientific-Rokcet-Ground-Control-Station' }
       ]
     },
     {
-      domain: 'TRACK',
-      cat: { en: 'Structure · FEA · Lightweighting', fr: 'Structure · EF · Allègement' },
-      status: 'planned',
-      image: 'assets/projects/mission-02.svg',
-      title: { en: '[Project title]', fr: '[Titre du projet]' },
-      outcome: { en: '[Result] by [x]% using [method]', fr: '[Résultat] de [x] % grâce à [méthode]' },
+      domain: 'AIR',
+      cat: { en: 'Simulation · Flight dynamics', fr: 'Simulation · Mécanique du vol' },
+      status: 'live',
+      image: 'assets/projects/flight-sim.png',
+      title: { en: '3D flight simulator with atmospheric model', fr: 'Simulateur de vol 3D avec modèle atmosphérique' },
+      outcome: { en: 'A 3D flight simulator with atmosphere and wind models, built as a test bench for aerodynamic parameters and future autopilot gain tuning.', fr: 'Un simulateur de vol 3D avec modèles d\'atmosphère et de vent, conçu comme banc d\'essai des paramètres aérodynamiques et du futur réglage des gains d\'autopilote.' },
       readout: [
-        { k: { en: 'Mass saved', fr: 'Masse gagnée' }, v: '−[x] %' },
-        { k: { en: 'Stiffness', fr: 'Rigidité' }, v: '[x] N/mm' },
-        { k: { en: 'Max stress', fr: 'Contrainte max' }, v: '[x] MPa' }
+        { k: { en: 'Since', fr: 'Depuis' }, v: { en: 'Feb 2024', fr: 'Févr. 2024' } },
+        { k: { en: 'Atmosphere', fr: 'Atmosphère' }, v: 'ISA' },
+        { k: { en: 'Language', fr: 'Langage' }, v: 'Python' }
       ],
-      stack: ['[FEA]', '[CATIA V5]'],
+      stack: ['Python', 'Pygame', 'NumPy', 'Flight dynamics', 'Control'],
       sectors: {
-        brief: { en: '[Requirements]', fr: '[Cahier des charges]' },
-        method: { en: '[Method]', fr: '[Méthode]' },
-        results: { en: '[Results]', fr: '[Résultats]' },
-        next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
+        brief: { en: 'Build a realistic 3D flight simulator to test and adjust aerodynamic parameters, as a platform for autopilot development and PID gain tuning.', fr: 'Construire un simulateur de vol 3D réaliste pour tester et ajuster les paramètres aérodynamiques, comme plateforme de développement d\'autopilote et de réglage de gains PID.' },
+        method: { en: 'Rigid-body flight dynamics with an ISA atmosphere model, wind and turbulence effects, customisable aircraft parameters and real-time 3D visualisation (based on Small Unmanned Aircraft: Theory and Practice).', fr: 'Mécanique du vol corps rigide avec modèle d\'atmosphère ISA, effets de vent et de turbulence, paramètres avion personnalisables et visualisation 3D temps réel (d\'après Small Unmanned Aircraft: Theory and Practice).' },
+        results: { en: '[What the simulator can do today, validation against reference data]', fr: '[Ce que le simulateur sait faire aujourd\'hui, validation par rapport à des données de référence]' },
+        next: { en: 'Autopilot development and gain tuning.', fr: 'Développement de l\'autopilote et réglage des gains.' }
       },
-      links: [{ label: 'GitHub', href: 'https://github.com/your-username/your-repo' }]
+      links: [
+        { label: 'GitHub', href: 'https://github.com/Mamanouu/Small-unmanned-aircraft-theory-and-practice/tree/main' }
+      ]
     },
     {
-      domain: 'AIR × TRACK',
-      cat: { en: 'Simulation · Python', fr: 'Simulation · Python' },
-      status: 'planned',
+      domain: 'AIR',
+      cat: { en: 'Machine learning · Aeroacoustics', fr: 'Apprentissage automatique · Aéroacoustique' },
+      status: 'done',
       image: 'assets/projects/mission-03.svg',
-      title: { en: '[Project title]', fr: '[Titre du projet]' },
-      outcome: { en: '[Result] by [x]% using [method]', fr: '[Résultat] de [x] % grâce à [méthode]' },
+      title: { en: 'Airfoil self-noise prediction', fr: 'Prédiction du bruit propre de profils' },
+      outcome: { en: 'Machine learning models that predict the scaled sound pressure level of an airfoil from its geometry and flow conditions (NASA / UCI dataset, 1052 samples).', fr: 'Modèles d\'apprentissage automatique qui prédisent le niveau de pression acoustique d\'un profil à partir de sa géométrie et des conditions d\'écoulement (jeu NASA / UCI, 1052 échantillons).' },
       readout: [
-        { k: { en: 'Metric', fr: 'Indicateur' }, v: '[x]' },
-        { k: { en: 'Metric', fr: 'Indicateur' }, v: '[x]' },
-        { k: { en: 'Metric', fr: 'Indicateur' }, v: '[x]' }
+        { k: { en: 'Samples', fr: 'Échantillons' }, v: '1052' },
+        { k: { en: 'Date', fr: 'Date' }, v: { en: 'Dec 2025', fr: 'Déc. 2025' } },
+        { k: { en: 'Best R²', fr: 'Meilleur R²' }, v: '[x]' }
       ],
-      stack: ['[Python]', '[NumPy]'],
+      stack: ['Python', 'scikit-learn', 'Pandas', 'Matplotlib'],
       sectors: {
-        brief: { en: '[Requirements]', fr: '[Cahier des charges]' },
-        method: { en: '[Method]', fr: '[Méthode]' },
-        results: { en: '[Results]', fr: '[Résultats]' },
+        brief: { en: 'Predict the scaled sound pressure level (dB) of airfoils from aeroacoustic data: frequency, angle of attack, chord, free-stream velocity, displacement thickness.', fr: 'Prédire le niveau de pression acoustique (dB) de profils à partir de données aéroacoustiques : fréquence, incidence, corde, vitesse, épaisseur de déplacement.' },
+        method: { en: 'Feature engineering, then several regression models (Random Forest, Gradient Boosting, neural networks) with hyperparameter optimisation.', fr: 'Ingénierie des variables, puis plusieurs modèles de régression (Random Forest, Gradient Boosting, réseaux de neurones) avec optimisation des hyperparamètres.' },
+        results: { en: '[Best model and its score (R², RMSE in dB) on the test set]', fr: '[Meilleur modèle et son score (R², RMSE en dB) sur le jeu de test]' },
         next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
       },
-      links: [{ label: 'GitHub', href: 'https://github.com/your-username/your-repo' }]
+      links: [
+        { label: 'GitHub', href: 'https://github.com/Mamanouu/Airfoil-Noise-Prediction-ML' },
+        { label: { en: 'UCI dataset', fr: 'Jeu de données UCI' }, href: 'https://archive.ics.uci.edu/ml/datasets/Airfoil+Self-Noise' }
+      ]
+    },
+    {
+      domain: 'AIR',
+      cat: { en: 'CAD · Reverse engineering', fr: 'CAO · Rétro-ingénierie' },
+      status: 'done',
+      image: 'assets/projects/cad-shahid.png',
+      title: { en: 'CAD & reverse engineering', fr: 'CAO et rétro-ingénierie' },
+      outcome: { en: 'Mechanical parts designed in CAD, and aircraft and drones reverse-engineered from photos.', fr: 'Pièces mécaniques conçues en CAO, et avions et drones reconstitués à partir de photos.' },
+      readout: [
+        { k: { en: 'Date', fr: 'Date' }, v: { en: 'Sep 2024', fr: 'Sept. 2024' } },
+        { k: { en: 'Tools', fr: 'Outils' }, v: 'SolidWorks · CATIA V5' },
+        { k: { en: 'Models', fr: 'Modèles' }, v: { en: 'Drone, Cessna, rod, shaft', fr: 'Drone, Cessna, bielle, arbre' } }
+      ],
+      stack: ['SolidWorks', 'CATIA V5', 'Reverse engineering'],
+      sectors: {
+        brief: { en: 'Model mechanical parts (connecting rod, shaft) and rebuild aircraft and drones in 3D from photos only.', fr: 'Modéliser des pièces mécaniques (bielle, arbre) et reconstruire des avions et drones en 3D à partir de photos uniquement.' },
+        method: { en: '[How you scaled the photos, sketched the main sections and built the surfaces]', fr: '[Comment tu as mis les photos à l\'échelle, esquissé les sections principales et construit les surfaces]' },
+        results: { en: '[What was produced: parts, assemblies, renders, animation]', fr: '[Ce qui a été produit : pièces, assemblages, rendus, animation]' },
+        next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
+      },
+      links: []
     }
   ],
 
@@ -103,53 +128,75 @@ window.CONTENT = {
      src:  file path for image/video, URL for link
      mission: number of the related mission (1, 2, 3…) or null           */
   showroom: [
-    { type: 'image', src: '', mission: 1,
-      title: { en: '[CATIA render of the part]', fr: '[Rendu CATIA de la pièce]' },
-      caption: { en: '[What we see + one number]', fr: '[Ce qu\'on voit + un chiffre]' } },      // e.g. src: 'assets/projects/p1-render.jpg'
-    { type: 'image', src: '', mission: 1,
-      title: { en: '[Drawing / mise en plan]', fr: '[Mise en plan]' },
-      caption: { en: '[Sheet, scale, GPS callouts]', fr: '[Planche, échelle, cotation GPS]' } },  // e.g. 'assets/projects/p1-drawing.png'
-    { type: 'video', src: '', mission: 2,
-      title: { en: '[Mechanism animation]', fr: '[Animation du mécanisme]' },
-      caption: { en: '[Short MP4, < 10 MB]', fr: '[MP4 court, < 10 Mo]' } },                     // e.g. 'assets/projects/p2-kinematics.mp4'
-    { type: 'link', src: '', mission: null,
-      title: { en: '[Workshop / prototype photo album]', fr: '[Album photos atelier / prototype]' },
-      caption: { en: '[Google Drive, GrabCAD or YouTube link]', fr: '[Lien Google Drive, GrabCAD ou YouTube]' } }
+    { type: 'image', src: 'assets/projects/rocket-avionics-bay.png', mission: 1,
+      title: { en: 'Avionics bay', fr: 'Baie avionique' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-avionics-bay-2.png', mission: 1,
+      title: { en: 'Avionics bay, second view', fr: 'Baie avionique, seconde vue' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-flight-computer.png', mission: 1,
+      title: { en: 'Flight computer', fr: 'Calculateur de vol' }, caption: '' },
+    { type: 'video', src: 'assets/projects/rocket-imu-test.mp4', mission: 1,
+      title: { en: 'IMU test', fr: 'Essai IMU' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-gcs-box.png', mission: 1,
+      title: { en: 'Ground station box', fr: 'Boîtier de la station sol' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-gcs-box-2.png', mission: 1,
+      title: { en: 'Ground station box, second view', fr: 'Boîtier de la station sol, seconde vue' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-gcs-gui.png', mission: 1,
+      title: { en: 'Ground station interface', fr: 'Interface de la station sol' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rocket-gcs-gui-2.png', mission: 1,
+      title: { en: 'Ground station interface, second view', fr: 'Interface de la station sol, seconde vue' }, caption: '' },
+    { type: 'video', src: 'assets/projects/rocket-gcs-demo.mp4', mission: 1,
+      title: { en: 'Ground station demo', fr: 'Démo de la station sol' }, caption: '' },
+    { type: 'image', src: 'assets/projects/flight-sim.png', mission: 2,
+      title: { en: 'Flight simulator', fr: 'Simulateur de vol' }, caption: '' },
+    { type: 'video', src: 'assets/projects/flight-sim-demo.mp4', mission: 2,
+      title: { en: 'Flight simulator demo', fr: 'Démo du simulateur de vol' }, caption: '' },
+    { type: 'image', src: 'assets/projects/cad-shahid.png', mission: 4,
+      title: { en: 'Drone rebuilt from photos', fr: 'Drone reconstitué à partir de photos' }, caption: '' },
+    { type: 'image', src: 'assets/projects/cad-shahid-2.png', mission: 4,
+      title: { en: 'Drone, second view', fr: 'Drone, seconde vue' }, caption: '' },
+    { type: 'video', src: 'assets/projects/cad-cessna.mp4', mission: 4,
+      title: { en: 'Cessna rebuilt from photos', fr: 'Cessna reconstitué à partir de photos' }, caption: '' },
+    { type: 'image', src: 'assets/projects/cad-connecting-rod.png', mission: 4,
+      title: { en: 'Connecting rod', fr: 'Bielle' }, caption: '' },
+    { type: 'image', src: 'assets/projects/cad-shaft.png', mission: 4,
+      title: { en: 'Shaft', fr: 'Arbre' }, caption: '' }
   ],
 
   /* ---------- CERTIFICATIONS ----------
      status: 'obtained' | 'in-progress' | 'planned'
      file:   PDF/scan in assets/certs/  ·  verify: official verification URL (if the issuer has one) */
   certifications: [
+    { title: { en: 'Data Science & Machine Learning', fr: 'Data Science et Machine Learning' }, issuer: 'Udemy', date: '08/2023 – 11/2025', score: '',
+      status: 'obtained', file: '', verify: '' },                               // e.g. file: 'assets/certs/udemy-ml.pdf'
     { title: 'TOEIC Listening & Reading', issuer: 'ETS', date: '[MM/YYYY]', score: '[xxx] / 990',
-      status: 'planned', file: '', verify: '' },                                // e.g. file: 'assets/certs/toeic.pdf'
+      status: 'planned', file: '', verify: '' },
     { title: '[CATIA V5 course name]', issuer: '[Dassault Systèmes / university]', date: '[MM/YYYY]', score: '',
       status: 'planned', file: '', verify: '' },
     { title: 'PIX', issuer: { en: 'French digital skills certification', fr: 'Certification des compétences numériques' }, date: '[MM/YYYY]', score: '[xxx] pts',
-      status: 'planned', file: '', verify: '' },
-    { title: '[Online course, e.g. Python for engineers]', issuer: '[Coursera / edX / …]', date: '[MM/YYYY]', score: '',
       status: 'planned', file: '', verify: '' }
   ],
 
   /* ---------- LANGUAGES ----------
      level: 'native' or a CEFR level 'A1'…'C2'  ·  proof: optional file/link */
   languages: [
-    { name: { en: 'French', fr: 'Français' }, level: '[C2]', note: { en: '[Native / daily use]', fr: '[Langue maternelle / usage quotidien]' }, proof: '' },
-    { name: { en: 'English', fr: 'Anglais' }, level: '[B2]', note: { en: 'Technical reading and writing · TOEIC [xxx]', fr: 'Lecture et rédaction technique · TOEIC [xxx]' }, proof: '' }, // e.g. 'assets/certs/toeic.pdf'
-    { name: '[Language]', level: '[…]', note: '[…]', proof: '' }
+    { name: { en: 'Arabic', fr: 'Arabe' }, level: 'native', note: { en: 'Native speaker', fr: 'Langue maternelle' }, proof: '' },
+    { name: { en: 'French', fr: 'Français' }, level: 'C1', note: { en: 'Fluent · studies in France', fr: 'Courant · études en France' }, proof: '' },
+    { name: { en: 'English', fr: 'Anglais' }, level: 'B2', note: { en: 'Technical reading and writing · TOEIC [xxx]', fr: 'Lecture et rédaction technique · TOEIC [xxx]' }, proof: '' },
+    { name: { en: 'Spanish', fr: 'Espagnol' }, level: '[A1]', note: { en: 'Beginner, learning', fr: 'Débutant, en apprentissage' }, proof: '' },
+    { name: { en: 'German', fr: 'Allemand' }, level: '[A1]', note: { en: 'Beginner, learning', fr: 'Débutant, en apprentissage' }, proof: '' }
   ],
 
   /* ---------- CURSUS (education path) ----------
      status: 'done' | 'live' (current) | 'next'
      proof:  diploma / transcript in assets/cursus/ (optional)              */
   cursus: [
-    { years: '[20XX]', title: { en: 'Baccalauréat · [track]', fr: 'Baccalauréat · [spécialités]' },
-      school: '[High school], [city]', status: 'done',
-      details: { en: '[Mention / specialties]', fr: '[Mention / spécialités]' }, proof: '' },
-    { years: '[20XX–XX]', title: { en: '[Previous studies: L1–L2 / BUT / BTS …]', fr: '[Études précédentes : L1–L2 / BUT / BTS …]' },
-      school: '[School], [city]', status: 'done',
+    { years: '[20XX]', title: { en: 'Baccalaureate · Experimental sciences', fr: 'Baccalauréat · Sciences expérimentales' },
+      school: '[High school], Algeria', status: 'done',
+      details: { en: 'Distinction: Very good (16.75/20)', fr: 'Mention Très bien (16,75/20)' }, proof: '' },
+    { years: '2021–25', title: { en: 'Bachelor\'s in Mechanical Engineering (Aeronautics)', fr: 'Licence Génie Mécanique (Aéronautique)' },
+      school: '[University], Algeria', status: 'done',
       details: { en: '[Main subjects]', fr: '[Matières principales]' }, proof: '' },
-    { years: '2026–27', title: { en: 'L3 Aeronautical Mechanical Engineering', fr: 'L3 Génie Mécanique en Aéronautique' },
+    { years: '2025–27', title: { en: 'Bachelor\'s in Aeronautical Mechanical Engineering', fr: 'Licence Génie Mécanique en Aéronautique' },
       school: 'Université de Toulouse', status: 'live',
       details: { en: 'CATIA V5 · Strength of materials · Intro to FEA · ISO GPS · Manufacturing · Python', fr: 'CATIA V5 · RDM · Initiation EF · ISO GPS · Fabrication · Python' }, proof: '' },
     { years: '2027', title: { en: 'Work-study / internship', fr: 'Alternance / stage' },
