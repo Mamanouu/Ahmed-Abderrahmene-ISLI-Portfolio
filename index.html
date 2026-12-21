@@ -1,1748 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmed Abderrahmene Isli - Aeronautical Engineering Student</title>
-    <style>
-        :root {
-            /* Aerospace Color Palette */
-            --color-space-dark: #0a1628;
-            --color-space-darker: #050b14;
-            --color-teal-primary: #00d4ff;
-            --color-teal-light: #1ec4e0;
-            --color-silver: #e8e8e8;
-            --color-silver-dark: #a8a8a8;
-            --color-accent-gold: #d4af37;
-            --color-accent-red: #ff4655;
-            --color-surface: #0f1f30;
-            --color-surface-light: #1a2a3a;
-            
-            /* Typography */
-            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            --font-mono: 'Courier New', monospace;
-            
-            /* Spacing */
-            --spacing-xs: 0.25rem;
-            --spacing-sm: 0.5rem;
-            --spacing-md: 1rem;
-            --spacing-lg: 1.5rem;
-            --spacing-xl: 2rem;
-            --spacing-2xl: 3rem;
-            
-            /* Transitions */
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background: linear-gradient(135deg, var(--color-space-darker) 0%, var(--color-space-dark) 100%);
-            color: var(--color-silver);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Language Toggle */
-        .lang-toggle {
-            position: fixed;
-            top: var(--spacing-xl);
-            right: var(--spacing-xl);
-            display: flex;
-            gap: 0;
-            z-index: 999;
-            background: rgba(15, 31, 48, 0.9);
-            border-radius: 0.5rem;
-            border: 1px solid var(--color-teal-primary);
-            overflow: hidden;
-        }
-
-        .lang-btn {
-            padding: var(--spacing-md) var(--spacing-lg);
-            background: transparent;
-            color: var(--color-silver);
-            border: none;
-            border-right: 1px solid rgba(0, 212, 255, 0.3);
-            cursor: pointer;
-            font-size: 0.875rem;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .lang-btn:last-child {
-            border-right: none;
-        }
-
-        .lang-btn.active {
-            background: var(--color-teal-primary);
-            color: var(--color-space-dark);
-        }
-
-        .lang-btn:hover {
-            background: rgba(0, 212, 255, 0.2);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 100%;
-            background: rgba(5, 11, 20, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
-            padding: var(--spacing-lg) var(--spacing-xl);
-            z-index: 100;
-        }
-
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-teal-primary);
-            letter-spacing: 0.1em;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: var(--spacing-xl);
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--color-silver);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            position: relative;
-            transition: var(--transition);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-teal-primary);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--spacing-xl);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 60px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-lg);
-            background: linear-gradient(135deg, var(--color-teal-primary), var(--color-silver));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.02em;
-        }
-
-        .subtitle {
-            font-size: 1.3rem;
-            color: var(--color-silver-dark);
-            margin-bottom: var(--spacing-xl);
-            font-weight: 300;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: var(--spacing-lg);
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: var(--spacing-md) var(--spacing-2xl);
-            border: 2px solid var(--color-teal-primary);
-            background: transparent;
-            color: var(--color-teal-primary);
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-            display: inline-block;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--color-teal-primary);
-            z-index: -1;
-            transition: var(--transition);
-        }
-
-        .btn:hover::before {
-            left: 0;
-        }
-
-        .btn:hover {
-            color: var(--color-space-dark);
-        }
-
-        .btn-secondary {
-            border-color: var(--color-silver-dark);
-            color: var(--color-silver-dark);
-        }
-
-        .btn-secondary::before {
-            background: var(--color-silver-dark);
-        }
-
-        /* Section Styling */
-        section {
-            padding: var(--spacing-2xl) 0;
-            position: relative;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-2xl);
-            color: var(--color-teal-primary);
-            position: relative;
-            padding-bottom: var(--spacing-lg);
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-teal-primary), transparent);
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--spacing-xl);
-            margin-bottom: var(--spacing-2xl);
-        }
-
-        .project-card {
-            background: var(--color-surface-light);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 0.5rem;
-            padding: var(--spacing-xl);
-            position: relative;
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-teal-primary), var(--color-accent-gold));
-        }
-
-        .project-card:hover {
-            border-color: var(--color-teal-primary);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .project-type {
-            display: inline-block;
-            background: rgba(0, 212, 255, 0.15);
-            color: var(--color-teal-primary);
-            padding: var(--spacing-xs) var(--spacing-md);
-            border-radius: 0.3rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-md);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: var(--spacing-md);
-            color: var(--color-silver);
-        }
-
-        .project-date {
-            color: var(--color-silver-dark);
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-md);
-        }
-
-        .project-card p {
-            font-size: 0.95rem;
-            line-height: 1.7;
-            color: var(--color-silver-dark);
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-xl);
-        }
-
-        .skill-category {
-            background: var(--color-surface-light);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 0.5rem;
-            padding: var(--spacing-xl);
-            transition: var(--transition);
-        }
-
-        .skill-category:hover {
-            border-color: var(--color-teal-primary);
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-        }
-
-        .skill-category h3 {
-            color: var(--color-teal-primary);
-            margin-bottom: var(--spacing-lg);
-            font-size: 1.1rem;
-        }
-
-        .skill-item {
-            margin-bottom: var(--spacing-md);
-            padding-bottom: var(--spacing-md);
-            border-bottom: 1px solid rgba(232, 232, 232, 0.1);
-        }
-
-        .skill-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .skill-item h4 {
-            color: var(--color-silver);
-            font-size: 0.95rem;
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .skill-item p {
-            color: var(--color-silver-dark);
-            font-size: 0.85rem;
-            margin: 0;
-        }
-
-        /* Education Timeline */
-        .timeline {
-            position: relative;
-            padding: var(--spacing-xl) 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: rgba(0, 212, 255, 0.3);
-        }
-
-        .timeline-item {
-            margin-bottom: var(--spacing-2xl);
-            width: 48%;
-        }
-
-        .timeline-item:nth-child(odd) {
-            margin-left: 0;
-            text-align: right;
-        }
-
-        .timeline-item:nth-child(even) {
-            margin-left: 52%;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 15px;
-            height: 15px;
-            background: var(--color-teal-primary);
-            border-radius: 50%;
-            margin-top: var(--spacing-md);
-        }
-
-        .timeline-content {
-            background: var(--color-surface-light);
-            padding: var(--spacing-lg);
-            border-radius: 0.5rem;
-            border: 1px solid rgba(0, 212, 255, 0.2);
-        }
-
-        .timeline-content h3 {
-            color: var(--color-teal-primary);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .timeline-content p {
-            margin: var(--spacing-sm) 0;
-            font-size: 0.9rem;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--spacing-xl);
-            margin-bottom: var(--spacing-2xl);
-        }
-
-        .contact-card {
-            background: var(--color-surface-light);
-            padding: var(--spacing-lg);
-            border-radius: 0.5rem;
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .contact-card:hover {
-            border-color: var(--color-teal-primary);
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-        }
-
-        .contact-card h4 {
-            color: var(--color-teal-primary);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .contact-card a {
-            color: var(--color-silver);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .contact-card a:hover {
-            color: var(--color-teal-primary);
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(5, 11, 20, 0.8);
-            padding: var(--spacing-2xl) 0;
-            border-top: 1px solid rgba(0, 212, 255, 0.2);
-            text-align: center;
-            margin-top: var(--spacing-2xl);
-        }
-
-        /* Hidden Content Classes */
-        .hidden {
-            display: none !important;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .nav-links {
-                gap: var(--spacing-lg);
-            }
-
-            .timeline::before {
-                left: 0;
-            }
-
-            .timeline-item {
-                width: 100%;
-                margin-left: 0 !important;
-                text-align: left;
-                padding-left: var(--spacing-xl);
-                position: relative;
-            }
-
-            .timeline-item::before {
-                left: 0;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: var(--spacing-md);
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .lang-toggle {
-                top: var(--spacing-lg);
-                right: var(--spacing-lg);
-            }
-
-            nav {
-                padding: var(--spacing-md) var(--spacing-lg);
-            }
-
-            .hero {
-                margin-top: 80px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            .subtitle {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-        }
-    
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(5, 11, 20, 0.95);
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-content {
-            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-light) 100%);
-            margin: 3% auto;
-            padding: 0;
-            border: 1px solid var(--color-teal-primary);
-            border-radius: 1rem;
-            width: 90%;
-            max-width: 1200px;
-            box-shadow: 0 10px 50px rgba(0, 212, 255, 0.3);
-            animation: slideDown 0.4s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        @keyframes slideDown {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .modal-close {
-            color: var(--color-silver);
-            float: right;
-            font-size: 2rem;
-            font-weight: bold;
-            padding: 1rem 1.5rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .modal-close:hover,
-        .modal-close:focus {
-            color: var(--color-teal-primary);
-            transform: rotate(90deg);
-        }
-
-        .modal-body {
-            padding: 2rem 3rem 3rem 3rem;
-            clear: both;
-        }
-
-        .modal-body h2 {
-            color: var(--color-teal-primary);
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--color-teal-primary);
-            padding-bottom: 0.5rem;
-        }
-
-        .modal-meta {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-            color: var(--color-silver-dark);
-        }
-
-        .modal-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .modal-body > div {
-            margin-bottom: 2rem;
-        }
-
-        #modal-description {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--color-silver);
-        }
-
-        .modal-media {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .modal-media img,
-        .modal-media video {
-            width: 100%;
-            border-radius: 0.5rem;
-            border: 2px solid var(--color-teal-primary);
-            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
-            transition: var(--transition);
-        }
-
-        .modal-media img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4);
-        }
-
-        .modal-technologies {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .modal-technologies h3 {
-            width: 100%;
-            color: var(--color-teal-light);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .tech-badge {
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid var(--color-teal-primary);
-            color: var(--color-teal-primary);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .tech-badge:hover {
-            background: var(--color-teal-primary);
-            color: var(--color-space-dark);
-            transform: translateY(-2px);
-        }
-
-        .modal-code-section h3 {
-            color: var(--color-teal-light);
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        .modal-code-section pre {
-            background: var(--color-space-darker);
-            border: 1px solid var(--color-teal-primary);
-            border-radius: 0.5rem;
-            padding: 1.5rem;
-            overflow-x: auto;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .modal-code-section code {
-            color: var(--color-teal-light);
-        }
-
-        .modal-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .modal-links h3 {
-            width: 100%;
-            color: var(--color-teal-light);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .modal-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--color-teal-primary);
-            color: var(--color-space-dark);
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            border: 2px solid var(--color-teal-primary);
-        }
-
-        .modal-link-btn:hover {
-            background: transparent;
-            color: var(--color-teal-primary);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
-        }
-
-        .modal-link-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Make project cards clickable */
-        .project-card {
-            cursor: pointer;
-            position: relative;
-        }
-
-        .project-card::after {
-            content: '→ View Details';
-            position: absolute;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            color: var(--color-teal-primary);
-            font-weight: 600;
-            font-size: 0.9rem;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .project-card:hover::after {
-            opacity: 1;
-            transform: translateX(5px);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .modal-content {
-                width: 95%;
-                margin: 5% auto;
-            }
-
-            .modal-body {
-                padding: 1.5rem;
-            }
-
-            .modal-body h2 {
-                font-size: 1.5rem;
-            }
-
-            .modal-media {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-links {
-                flex-direction: column;
-            }
-        }
-
-        /* ==================== MOBILE RESPONSIVENESS ==================== */
-
-        /* Tablet & Mobile: 768px and below */
-        @media (max-width: 768px) {
-            :root {
-                --spacing-xl: 1rem;
-                --spacing-2xl: 1.5rem;
-            }
-
-            /* Navigation */
-            nav {
-                padding: var(--spacing-md) var(--spacing-lg);
-                height: auto;
-            }
-
-            .nav-content {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-
-            .logo {
-                font-size: 1.25rem;
-            }
-
-            .nav-links {
-                display: flex;
-                flex-wrap: wrap;
-                gap: var(--spacing-md);
-                width: 100%;
-                justify-content: center;
-                margin-top: var(--spacing-md);
-                font-size: 0.875rem;
-            }
-
-            /* Language Toggle */
-            .lang-toggle {
-                top: var(--spacing-lg);
-                right: var(--spacing-lg);
-                font-size: 0.75rem;
-            }
-
-            .lang-btn {
-                padding: var(--spacing-sm) var(--spacing-md);
-                font-size: 0.75rem;
-            }
-
-            /* Hero Section */
-            .hero {
-                padding: var(--spacing-xl) var(--spacing-lg);
-                min-height: auto;
-            }
-
-            .hero-content {
-                margin-top: var(--spacing-xl);
-                text-align: center;
-            }
-
-            h1 {
-                font-size: 2rem;
-                margin-bottom: var(--spacing-md);
-            }
-
-            .subtitle {
-                font-size: 1rem;
-                line-height: 1.4;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: stretch;
-                margin-top: var(--spacing-lg);
-            }
-
-            .btn {
-                width: 100%;
-                padding: var(--spacing-lg);
-                font-size: 0.95rem;
-            }
-
-            /* Container & Sections */
-            .container {
-                padding: var(--spacing-lg);
-                margin: var(--spacing-lg) 0;
-            }
-
-            section {
-                padding: var(--spacing-xl) var(--spacing-lg) !important;
-            }
-
-            h2 {
-                font-size: 1.75rem;
-                margin-bottom: var(--spacing-lg);
-            }
-
-            /* Experience Grid */
-            .experience-grid {
-                grid-template-columns: 1fr !important;
-                gap: var(--spacing-lg);
-            }
-
-            .experience-card {
-                padding: var(--spacing-lg);
-            }
-
-            .experience-card h3 {
-                font-size: 1.25rem;
-            }
-
-            /* Skills Section */
-            .skills-grid {
-                grid-template-columns: 1fr !important;
-                gap: var(--spacing-md);
-            }
-
-            .skill-category {
-                padding: var(--spacing-lg);
-            }
-
-            .skill-category h3 {
-                font-size: 1.1rem;
-                margin-bottom: var(--spacing-sm);
-            }
-
-            .skill-items {
-                flex-wrap: wrap;
-                gap: var(--spacing-sm);
-            }
-
-            .skill-badge {
-                font-size: 0.85rem;
-                padding: var(--spacing-sm) var(--spacing-md);
-            }
-
-            /* Education Section */
-            .education-grid {
-                grid-template-columns: 1fr !important;
-                gap: var(--spacing-lg);
-            }
-
-            .education-card {
-                padding: var(--spacing-lg);
-            }
-
-            .education-card h3 {
-                font-size: 1.15rem;
-            }
-
-            /* About Section */
-            .about-content {
-                grid-template-columns: 1fr !important;
-                gap: var(--spacing-lg);
-                text-align: center;
-            }
-
-            .about-text {
-                padding: 0;
-            }
-
-            /* Footer */
-            footer {
-                padding: var(--spacing-xl) var(--spacing-lg);
-            }
-
-            footer p {
-                font-size: 0.9rem;
-            }
-        }
-
-        /* Mobile: 480px and below */
-        @media (max-width: 480px) {
-            :root {
-                --spacing-xl: 0.75rem;
-                --spacing-lg: 1rem;
-            }
-
-            /* Scrollable fix */
-            body {
-                font-size: 14px;
-            }
-
-            /* Navigation */
-            nav {
-                padding: var(--spacing-md) var(--spacing-sm);
-            }
-
-            .nav-content {
-                flex-direction: column;
-                gap: var(--spacing-sm);
-            }
-
-            .logo {
-                font-size: 1.1rem;
-                text-align: center;
-                width: 100%;
-            }
-
-            .nav-links {
-                width: 100%;
-                flex-direction: row;
-                justify-content: center;
-                gap: var(--spacing-sm);
-                font-size: 0.75rem;
-            }
-
-            .nav-links a {
-                padding: var(--spacing-xs) var(--spacing-sm);
-            }
-
-            /* Language Toggle */
-            .lang-toggle {
-                top: var(--spacing-md);
-                right: var(--spacing-md);
-                padding: 0;
-            }
-
-            .lang-btn {
-                padding: var(--spacing-xs) var(--spacing-sm);
-                font-size: 0.65rem;
-                border-right: none !important;
-            }
-
-            /* Hero */
-            h1 {
-                font-size: 1.5rem;
-                line-height: 1.3;
-            }
-
-            .subtitle {
-                font-size: 0.9rem;
-            }
-
-            .cta-buttons {
-                gap: var(--spacing-sm);
-            }
-
-            .btn {
-                padding: var(--spacing-md) var(--spacing-lg);
-                font-size: 0.9rem;
-            }
-
-            /* Sections */
-            .container {
-                padding: var(--spacing-md);
-                margin: var(--spacing-md) 0;
-            }
-
-            section {
-                padding: var(--spacing-lg) var(--spacing-md) !important;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-                margin-bottom: var(--spacing-md);
-            }
-
-            h3 {
-                font-size: 1.05rem !important;
-            }
-
-            p {
-                font-size: 0.9rem;
-            }
-
-            /* Cards */
-            .experience-card,
-            .education-card,
-            .skill-category {
-                padding: var(--spacing-md);
-                margin-bottom: var(--spacing-md);
-            }
-
-            /* Skill Badges - Single Row Wrap */
-            .skill-badge {
-                font-size: 0.8rem;
-                padding: var(--spacing-xs) var(--spacing-sm);
-                white-space: nowrap;
-            }
-
-            /* List items */
-            ul, ol {
-                margin-left: var(--spacing-lg);
-                font-size: 0.9rem;
-            }
-
-            li {
-                margin-bottom: var(--spacing-xs);
-            }
-
-            /* Footer */
-            footer {
-                padding: var(--spacing-lg) var(--spacing-md);
-            }
-
-            footer p {
-                font-size: 0.85rem;
-            }
-        }
-
-        /* Extra small devices: 360px and below */
-        @media (max-width: 360px) {
-            h1 {
-                font-size: 1.25rem !important;
-            }
-
-            h2 {
-                font-size: 1.25rem !important;
-            }
-
-            .nav-links {
-                font-size: 0.65rem;
-                gap: var(--spacing-xs);
-            }
-
-            .nav-links a {
-                padding: var(--spacing-xs) var(--spacing-xs);
-            }
-
-            .btn {
-                padding: var(--spacing-md) var(--spacing-md);
-                font-size: 0.85rem;
-            }
-        }
-        </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abderrahmene · Mechanical Engineering · Aerospace × Motorsport</title>
+  <meta name="claude:search" content="A one-page engineering portfolio template in a launch-site and race-team style: black full-bleed hero with speed streaks and telemetry readouts, huge condensed uppercase type and a racing red accent. Visitors scroll through project missions with case studies, a skill spec sheet with rev lights, an aerospace versus motorsport split, a timeline and a contact section with start lights.">
+  <meta name="description" content="Mechanical engineering student: aerospace structures, mechanisms and motorsport-grade design. CATIA V5, strength of materials, Python simulation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-content">
-            <div class="logo">Aeronautical Engineering Student Portfolio</div>
-            <ul class="nav-links">
-                <li><a href="#projects" data-en="Projects" data-fr="Projets">Projects</a></li>
-                <li><a href="#skills" data-en="Skills" data-fr="Compétences">Skills</a></li>
-                <li><a href="#education" data-en="Education" data-fr="Formation">Education</a></li>
-                <li><a href="#contact" data-en="Contact" data-fr="Contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<!--
+  HOW TO EDIT
+  - Text inside [brackets] or with class="ph" is a placeholder: replace it, then remove the brackets / class.
+  - Projects, showroom, certifications, languages and cursus all live in content.js (one entry per item).
+  - Proof files go in assets/projects, assets/certs, assets/cursus. See README.
+  - Skill rev-lights: set data-level="0..10" on each .rev (empty = not set yet).
+  - Every visible text exists twice: <span lang="en"> and <span lang="fr">.
+  - Hero image: replace assets/hero-placeholder.svg (or change --hero-img in style.css).
+-->
 
-    <!-- Language Toggle -->
-    <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="fr">FR</button>
+<a class="skip" href="#missions">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Home">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__name">ABDERRAHMENE <span class="ph">[NOM]</span></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a href="#missions"><span lang="en">Missions</span><span lang="fr">Missions</span></a>
+    <a href="#capabilities"><span lang="en">Capabilities</span><span lang="fr">Compétences</span></a>
+    <a href="#showroom"><span lang="en">Showroom</span><span lang="fr">Showroom</span></a>
+    <a href="#cursus"><span lang="en">Cursus</span><span lang="fr">Cursus</span></a>
+    <a href="#certifications"><span lang="en">Certifications</span><span lang="fr">Certifications</span></a>
+    <a href="#languages"><span lang="en">Languages</span><span lang="fr">Langues</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="fr">Contact</span></a>
+  </nav>
+  <div class="nav__right">
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language"><b data-cur>EN</b><i>/</i><span data-alt>FR</span></button>
+    <a class="btn btn--ghost btn--sm nav__cv" href="assets/cv.pdf" download>CV ↓</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Intro">
+  <div class="hero__media" aria-hidden="true"></div>
+  <canvas class="hero__streaks" id="streaks" aria-hidden="true"></canvas>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="eyebrow"><span class="dot"></span>
+      <span lang="en">Mechanical engineering // Aerospace × Motorsport</span>
+      <span lang="fr">Génie mécanique // Aéronautique × Sport auto</span>
+    </p>
+    <h1 class="hero__title">
+      <span lang="en">Designed<br>to fly.<br><em>Built to race.</em></span>
+      <span lang="fr">Conçu pour<br>voler.<br><em>Taillé pour la course.</em></span>
+    </h1>
+    <p class="hero__lead">
+      <span lang="en">Mechanical engineering student. I design light parts, check them by hand and by simulation, and document every step.</span>
+      <span lang="fr">Étudiant en génie mécanique. Je conçois des pièces légères, je les vérifie à la main et en simulation, et je documente chaque étape.</span>
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--red" href="#missions"><span lang="en">View missions</span><span lang="fr">Voir les missions</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#contact"><span lang="en">Get in touch</span><span lang="fr">Me contacter</span></a>
+    </div>
+  </div>
+
+  <!-- launch-webcast / onboard telemetry strip -->
+  <div class="telemetry" aria-hidden="true">
+    <div class="tm"><span class="tm__k">T+</span><span class="tm__v" id="tClock">00:00:00</span></div>
+    <div class="tm"><span class="tm__k">SPEED</span><span class="tm__v"><b id="tSpeed">0</b> km/h</span></div>
+    <div class="tm"><span class="tm__k">ALT</span><span class="tm__v"><b id="tAlt">0.0</b> km</span></div>
+    <div class="tm"><span class="tm__k">G-LOAD</span><span class="tm__v"><b id="tG">1.0</b> g</span></div>
+    <div class="tm tm--bar"><span class="tm__k">THROTTLE</span><span class="bar"><i id="tThr"></i></span></div>
+    <div class="tm tm--loc"><span class="tm__k">BASE</span><span class="tm__v">TOULOUSE · 43.60°N 1.44°E</span></div>
+  </div>
+  <a class="scroll" href="#stats" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats" id="stats" aria-label="Key numbers">
+  <!-- data-from = counted automatically from content.js. data-count = a number you set by hand (empty = placeholder). -->
+  <div class="stat"><b class="stat__n" data-from="missions">0</b><span lang="en">Missions completed</span><span lang="fr">Missions terminées</span></div>
+  <div class="stat"><b class="stat__n" data-count="">[x]</b><span lang="en">CAD parts &amp; assemblies</span><span lang="fr">Pièces &amp; assemblages CAO</span></div>
+  <div class="stat"><b class="stat__n" data-from="certifications">0</b><span lang="en">Certifications</span><span lang="fr">Certifications</span></div>
+  <div class="stat"><b class="stat__n" data-from="languages">0</b><span lang="en">Languages</span><span lang="fr">Langues</span></div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote" aria-label="Quote">
+  <p class="quote__k">// <span lang="en">On models</span><span lang="fr">Sur les modèles</span></p>
+  <blockquote class="quote__t">
+    <span lang="en">On paper, the bumblebee couldn't fly.<br><em>The paper was wrong.</em></span>
+    <span lang="fr">Sur le papier, le bourdon ne pouvait pas voler.<br><em>C'était le papier qui avait tort.</em></span>
+  </blockquote>
+  <p class="quote__note">
+    <span lang="en">The 1930s calculation used a fixed-wing model. Flapping wings create lift the model ignored. A result is only as good as its assumptions.</span>
+    <span lang="fr">Le calcul des années 1930 utilisait un modèle d'aile fixe. Une aile battante crée une portance que ce modèle ignorait. Un résultat ne vaut que par ses hypothèses.</span>
+  </p>
+</section>
+
+<!-- ============ MISSIONS (projects) ============ -->
+<section class="missions" id="missions">
+  <header class="sec-head">
+    <p class="sec-num">01</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Missions</span><span lang="fr">Missions</span></h2>
+      <p class="sec-sub">
+        <span lang="en">One project, one full case: requirements, method, results, files. Added only when finished.</span>
+        <span lang="fr">Un projet, un dossier complet : besoin, méthode, résultats, fichiers. Ajouté seulement une fois terminé.</span>
+      </p>
+    </div>
+  </header>
+  <div id="missionList"><!-- rendered from content.js --></div>
+</section>
+
+<!-- ============ SHOWROOM (photos, renders, videos, links) ============ -->
+<section class="showroom" id="showroom">
+  <header class="sec-head">
+    <p class="sec-num">02</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Showroom</span><span lang="fr">Showroom</span></h2>
+      <p class="sec-sub">
+        <span lang="en">Renders, drawings, prototypes and test footage. What the parts actually look like.</span>
+        <span lang="fr">Rendus, mises en plan, prototypes et vidéos d'essai. Les pièces telles qu'elles sont.</span>
+      </p>
+    </div>
+  </header>
+  <div class="wall" id="wall"><!-- rendered from content.js --></div>
+</section>
+
+<!-- ============ CAPABILITIES (rev lights) ============ -->
+<section class="caps" id="capabilities">
+  <header class="sec-head">
+    <p class="sec-num">03</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Technical spec</span><span lang="fr">Fiche technique</span></h2>
+      <p class="sec-sub">
+        <span lang="en">Rev lights show the level. Each line is backed by a mission or a certificate.</span>
+        <span lang="fr">Les témoins de régime montrent le niveau. Chaque ligne est appuyée par une mission ou un certificat.</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="spec">
+    <div class="spec__group">
+      <h3 class="spec__h"><span class="code">CH-01</span><span lang="en">Design &amp; CAD</span><span lang="fr">Conception &amp; CAO</span></h3>
+      <div class="spec__row"><span>CATIA V5 · Part / Assembly / Drafting</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">Technical drawing · ISO GPS</span><span lang="fr">Mise en plan · ISO GPS</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">Mechanism kinematics</span><span lang="fr">Cinématique des mécanismes</span><span class="rev" data-level=""></span></div>
+    </div>
+    <div class="spec__group">
+      <h3 class="spec__h"><span class="code">CH-02</span><span lang="en">Structures &amp; analysis</span><span lang="fr">Structures &amp; calcul</span></h3>
+      <div class="spec__row"><span lang="en">Strength of materials</span><span lang="fr">RDM</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">FEA</span><span lang="fr">Éléments finis</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">Composites · CLT</span><span lang="fr">Composites · CLT</span><span class="rev" data-level=""></span></div>
+    </div>
+    <div class="spec__group">
+      <h3 class="spec__h"><span class="code">CH-03</span><span lang="en">Simulation &amp; code</span><span lang="fr">Simulation &amp; code</span></h3>
+      <div class="spec__row"><span>Python · NumPy · Matplotlib</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span>MATLAB / Simulink</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span>Git · GitHub</span><span class="rev" data-level=""></span></div>
+    </div>
+    <div class="spec__group">
+      <h3 class="spec__h"><span class="code">CH-04</span><span lang="en">Manufacturing &amp; test</span><span lang="fr">Fabrication &amp; essais</span></h3>
+      <div class="spec__row"><span lang="en">Machining</span><span lang="fr">Usinage</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">Additive manufacturing</span><span lang="fr">Fabrication additive</span><span class="rev" data-level=""></span></div>
+      <div class="spec__row"><span lang="en">Metrology · inspection</span><span lang="fr">Métrologie · contrôle</span><span class="rev" data-level=""></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOMAINS split ============ -->
+<section class="domains" id="domains" aria-label="Aerospace and motorsport">
+  <article class="dom dom--air">
+    <p class="dom__tag">04 · <span lang="en">Air</span><span lang="fr">Air</span></p>
+    <h2 class="dom__title"><span lang="en">Aerospace</span><span lang="fr">Aéronautique</span></h2>
+    <ul class="dom__list">
+      <li><span lang="en">Aerostructures: ribs, brackets, lugs</span><span lang="fr">Aérostructures : nervures, ferrures, chapes</span></li>
+      <li><span lang="en">Flight-control mechanisms</span><span lang="fr">Mécanismes de commande de vol</span></li>
+      <li><span lang="en">Margins of safety, certification mindset</span><span lang="fr">Marges de sécurité, culture certification</span></li>
+    </ul>
+    <p class="dom__metric"><b>MS ≥ 0</b><span lang="en">at ultimate load</span><span lang="fr">à charge extrême</span></p>
+  </article>
+  <article class="dom dom--track">
+    <p class="dom__tag">04 · <span lang="en">Track</span><span lang="fr">Piste</span></p>
+    <h2 class="dom__title"><span lang="en">Motorsport</span><span lang="fr">Sport auto</span></h2>
+    <ul class="dom__list">
+      <li><span lang="en">Lightweight chassis &amp; suspension parts</span><span lang="fr">Pièces de châssis &amp; suspension allégées</span></li>
+      <li><span lang="en">Fast design loops: CAD → calc → test</span><span lang="fr">Boucles rapides : CAO → calcul → essai</span></li>
+      <li><span lang="en">Stiffness-to-weight, every gram justified</span><span lang="fr">Rigidité/masse, chaque gramme justifié</span></li>
+    </ul>
+    <p class="dom__metric"><b>−<span class="ph">[x]</span> g</b><span lang="en">per iteration</span><span lang="fr">par itération</span></p>
+  </article>
+  <div class="domains__x" aria-hidden="true">×</div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="profile" id="profile">
+  <header class="sec-head">
+    <p class="sec-num">05</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Profile</span><span lang="fr">Profil</span></h2>
+    </div>
+  </header>
+  <div class="profile__grid profile__grid--solo">
+    <div class="profile__text">
+      <p class="big">
+        <span lang="en">Hand calc first. Then simulation. Then metal.</span>
+        <span lang="fr">D'abord le calcul à la main. Puis la simulation. Puis le métal.</span>
+      </p>
+      <p>
+        <span lang="en">I'm a student in the Bachelor's in Aeronautical Mechanical Engineering at <span class="ph">[university]</span>, Toulouse. I like parts that must be lighter, stiffer and simpler to build at the same time, whether they fly or race.</span>
+        <span lang="fr">Je suis étudiant en Licence Génie Mécanique en Aéronautique à <span class="ph">[université]</span>, Toulouse. J'aime les pièces qui doivent être à la fois plus légères, plus rigides et plus simples à fabriquer, qu'elles volent ou qu'elles roulent.</span>
+      </p>
+      <p>
+        <span lang="en">Looking for: <span class="ph">[a work-study (alternance) in structure design or stress, from Sept. 2027]</span>.</span>
+        <span lang="fr">Je recherche : <span class="ph">[une alternance en conception ou calcul de structures, à partir de sept. 2027]</span>.</span>
+      </p>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 data-en="Ahmed Abderrahmene Isli" data-fr="Ahmed Abderrahmene Isli">Ahmed Abderrahmene Isli</h1>
-            <p class="subtitle" data-en="Aeronautical Engineering Student • Machine Learning" data-fr="Etudiant Ingénierie Aéronautique • Apprentissage Automatique">Aeronautical Engineering Student • Flight Control Systems • Machine Learning</p>
-            <div class="cta-buttons">
-                <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})" data-en="View Projects" data-fr="Voir les Projets">View Projects</button>
-                <button class="btn btn-secondary" onclick="openCV()" data-en="View Resume" data-fr="Voir mon CV">View Resume</button>
-                <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" data-en="Get In Touch" data-fr="Me Contacter">Get In Touch</button>
-            </div>
-        </div>
-    </section>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="container">
-        <h2 class="section-title" data-en="Featured Projects" data-fr="Projets en vedette">Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <span class="project-type" data-en="Simulation" data-fr="Simulation">Simulation</span>
-                <h3 data-en="3D Flight Simulator with Atmospheric Model" data-fr="Simulateur de Vol 3D avec Modèle Atmosphérique">3D Flight Simulator with Atmospheric Model</h3>
-                <p class="project-date" data-en="February 2024 - Present" data-fr="Février 2024 - Présent">February 2024 - Present</p>
-                <p data-en="Developed a realistic 3D flight simulator integrating comprehensive atmospheric and wind models. The simulator allows testing and adjustment of aerodynamic parameters and the developement of an autopilot and gains tuning in futur." data-fr="Développé un simulateur de vol 3D réaliste intégrant des modèles atmosphériques et éoliens complets. Le simulateur permet de tester et d'ajuster les paramètres aérodynamiques et déveloper un pilote automatique dans le future.">Developed a realistic 3D flight simulator integrating comprehensive atmospheric and wind models. The simulator allows testing and adjustment of aerodynamic parameters the developement of an autopilot and gains tuning in futur.</p>
-            </div>
-
-            <div class="project-card">
-                <span class="project-type" data-en="Hardware/Software" data-fr="Matériel/Logiciel">Hardware/Software</span>
-                <h3 data-en="Scientific Rocket Avionics & Ground Station" data-fr="Avionique de Fusée Scientifique et Station Sol">Scientific Rocket Avionics & Ground Station</h3>
-                <p class="project-date" data-en="September 2024 - June 2025" data-fr="Septembre 2024 - Juin 2025">September 2024 - June 2025</p>
-                <p data-en="Designed and developed onboard flight computer software and ground control station for a competitive scientific rocket. Implemented C++ embedded systems for rocket telemetry and Python/C++ ground station." data-fr="Conçu et développé le logiciel de l'ordinateur de bord et la station de contrôle au sol pour une fusée scientifique compétitive. Implémenté des systèmes embarqués C++ pour la télémétrie et la station sol.">Designed and developed onboard flight computer software and ground control station for a competitive scientific rocket. Implemented C++ embedded systems for rocket telemetry and Python/C++ ground station.</p>
-            </div>
-
-            <div class="project-card">
-                <span class="project-type" data-en="Machine Learning" data-fr="Apprentissage Automatique">Machine Learning</span>
-                <h3 data-en="Airfoil Noise Prediction with ML" data-fr="Prédiction du Bruit de Profil Aérodynamique">Airfoil Noise Prediction with ML</h3>
-                <p class="project-date" data-en="December 2025" data-fr="Décembre 2025">December 2025</p>
-                <p data-en="Developed machine learning model to predict scaled sound pressure levels from aeroacoustic data on 1052-sample dataset." data-fr="Développé un modèle d'apprentissage automatique pour prédire les niveaux de pression acoustique à partir de données aéroacoustiques sur un ensemble de données de 1052 échantillons.">Developed machine learning model to predict scaled sound pressure levels from aeroacoustic data on 1052-sample dataset.</p>
-            </div>
-
-            <div class="project-card">
-                <span class="project-type" data-en="CAD" data-fr="CAO">CAD</span>
-                <h3 data-en="Computer Aided Design & Reverse Engineering" data-fr="Conception Assistée Par Ordinateur et Rétro-ingénierie">Computer Aided Design & Reverse Engineering</h3>
-                <p class="project-date" data-en="September 2024" data-fr="Septembre 2024">September 2024</p>
-                <p data-en="Conception and Design of mechanical parts and reverse engineering aircrafts and drones from photos." data-fr="Conception et dessin de pièces mécaniques, rétro-ingénierie d'aéronefs et de drones à partir de photos.">Conception and Design of mechanical parts and reverse engineering aircrafts and drones from photos.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="container">
-        <h2 class="section-title" data-en="Technical Skills" data-fr="Compétences Techniques">Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3 data-en="Programming Languages" data-fr="Langages de Programmation">Programming Languages</h3>
-                <div class="skill-item">
-                    <h4>Python</h4>
-                    <p data-en="Advanced proficiency - ML, data science, simulation" data-fr="Maîtrise avancée - ML, science des données, simulation">Advanced proficiency - ML, data science, simulation</p>
-                </div>
-                <div class="skill-item">
-                    <h4>C++</h4>
-                    <p data-en="Basics - Embedded systems, rocket avionics" data-fr="Basique - Systèmes embarqués, avionique de fusée">Basics - Embedded systems, rocket avionics</p>
-                </div>
-                <div class="skill-item">
-                    <h4>MATLAB/Simulink</h4>
-                    <p data-en="Intermediate - Control systems, flight dynamics" data-fr="Intermédiaire - Systèmes de contrôle, dynamique de vol">Intermediate - Control systems, flight dynamics</p>
-                </div>
-                <div class="skill-item">
-                    <h4>SQL & Databases</h4>
-                    <p data-en="Intermediate - Data management, optimization" data-fr="Intermédiaire - Gestion des données, optimisation">Intermediate - Data management, optimization</p>
-                </div>
-                <div class="skill-item">
-                    <h4>Git & GitHub</h4>
-                    <p data-en="Basics" data-fr="Bases">Basics</p>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3 data-en="Tools & Frameworks" data-fr="Outils et Frameworks">Tools & Frameworks</h3>
-                <div class="skill-item">
-                    <h4>📊 Data Science</h4>
-                    <p data-en="NumPy, Pandas, SciPy, Scikit-learn" data-fr="NumPy, Pandas, SciPy, Scikit-learn">NumPy, Pandas, SciPy, Scikit-learn</p>
-                </div>
-                <div class="skill-item">
-                    <h4>📈 Visualization</h4>
-                    <p data-en="Matplotlib, Seaborn for analysis" data-fr="Matplotlib, Seaborn pour l'analyse">Matplotlib, Seaborn for analysis</p>
-                </div>
-                <div class="skill-item">
-                    <h4>⚙️ CAD Software</h4>
-                    <p data-en="CATIA V5, SolidWorks" data-fr="CATIA V5, SolidWorks">CATIA V5, SolidWorks</p>
-                </div>
-                <div class="skill-item">
-                    <h4>🎛️ Engineering</h4>
-                    <p data-en="Flight dynamics, aerodynamic analysis, 3D Modeling & Reverse Engineering, Materials Science and Scientific programming" data-fr="Dynamique de vol, analyse aérodynamique, Modélisation 3D et rétro-ingénierie, Science des matériaux et Programmation scientifique">Flight dynamics, aerodynamic analysis, 3D Modeling & reverse engineering, Materials Science and Scientific programming</p>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3 data-en="Languages" data-fr="Langues">Languages</h3>
-                <div class="skill-item">
-                    <h4>🇸🇦 Arabic</h4>
-                    <p data-en="Native Speaker" data-fr="Locuteur Natif">Native Speaker</p>
-                </div>
-                <div class="skill-item">
-                    <h4>🇫🇷 French</h4>
-                    <p data-en="Advanced / Fluent (C1)" data-fr="Avancé / Courant (C1)">Advanced / Fluent (C1)</p>
-                </div>
-                <div class="skill-item">
-                    <h4>🇬🇧 English</h4>
-                    <p data-en="Advanced / Fluent (B2)" data-fr="Avancé / Courant (B2)">Advanced / Fluent (B2)</p>
-                </div>
-                <div class="skill-item">
-                    <h4>🇪🇸 Spanish</h4>
-                    <p data-en="Beginner (Learning)" data-fr="Débutant (En apprentissage)">Beginner (Learning)</p>
-                </div>
-                <div class="skill-item">
-                    <h4>🇩🇪 German</h4>
-                    <p data-en="Beginner (Learning)" data-fr="Débutant (En apprentissage)">Beginner (Learning)</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education & Experience Section -->
-    <section id="education" class="container">
-        <h2 class="section-title" data-en="Education & Experience" data-fr="Formation & Expérience">Education & Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3 data-en="License - Aeronautical & Mechanical Engineering" data-fr="Licence - Ingénierie Mécanique en Aéronautique">License - Aeronautical & Mechanical Engineering</h3>
-                    <p><strong data-en="University of Toulouse, France" data-fr="Université de Toulouse, France">University of Toulouse, France</strong></p>
-                    <p data-en="Current: September 2025 - June 2027" data-fr="Actuel: Septembre 2025 - Juin 2027">Current: September 2025 - June 2027</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3 data-en="License - Mechanical Engineering (Aeronautical)" data-fr="Licence - Ingénierie Mécanique (Aéronautique)">License - Mechanical Engineering (Aeronautical)</h3>
-                    <p><strong data-en="Algeria" data-fr="Algérie">Algeria</strong></p>
-                    <p data-en="September 2021 - June 2025" data-fr="Septembre 2021 - Juin 2025">September 2021 - June 2025</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3 data-en="Data Science & ML Certification" data-fr="Certification en Science des Données et ML">Data Science & ML Certification</h3>
-                    <p><strong data-en="Udemy" data-fr="Udemy">Udemy</strong></p>
-                    <p data-en="August 2023 - November 2025" data-fr="Août 2023 - Novembre 2025">August 2023 - Novembre 2025</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3 data-en="Baccalaureat - Experimentales Sciences" data-fr="Baccalauréat - Sciences Expérimentales">Baccalaureat - Experimentales Sciences</h3>
-                    <p><strong data-en="Distinction: Very Good (16.75/20)" data-fr="Distinction: Très Bien (16.75/20)">Distinction: Very Good (16.75/20)</strong></p>
-                    <p data-en="July 2021" data-fr="Juillet 2021">July 2024</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="container">
-        <h2 class="section-title" data-en="Get In Touch" data-fr="Me Contacter">Get In Touch</h2>
-        <p style="text-align: center; margin-bottom: var(--spacing-2xl); color: var(--color-silver-dark);" data-en="I'm actively seeking internship and alternance opportunities in aerospace engineering. Feel free to reach out!" data-fr="Je recherche activement des opportunités de stage et d'alternance en ingénierie aérospatiale. N'hésitez pas à me contacter!">I'm actively seeking internship and alternance opportunities in aerospace engineering. Feel free to reach out!</p>
-        <div class="contact-grid">
-            <div class="contact-card">
-                <h4>📧 Email</h4>
-                <a href="mailto:abdoustudyaero@gmail.com">abdoustudyaero@gmail.com</a>
-            </div>
-            <div class="contact-card">
-                <h4>📱 Phone</h4>
-                <a href="tel:+33776495467">+33-7-76-49-54-67</a>
-            </div>
-            <div class="contact-card">
-                <h4>🔗 LinkedIn</h4>
-                <a href="https://linkedin.com/in/abderrahmene-isli" target="_blank" rel="noopener noreferrer">View Profile</a>
-            </div>
-            <div class="contact-card">
-                <h4>📍 Location</h4>
-                <p data-en="Toulouse, France" data-fr="Toulouse, France">Toulouse, France</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p data-en="© 2026 Abderrahmene Isli." data-fr="© 2026 Abderrahmene Isli.">© 2026 Abderrahmene Isli.</p>
-    </footer>
-
-    <script>
-        // Language switching functionality
-        const langBtns = document.querySelectorAll('.lang-btn');
-        const contentElements = document.querySelectorAll('[data-en]');
-        
-        let currentLang = 'en';
-
-        langBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const lang = this.dataset.lang;
-                currentLang = lang;
-
-                // Update active button
-                langBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                // Update all content
-                contentElements.forEach(elem => {
-                    if (lang === 'en') {
-                        elem.textContent = elem.dataset.en;
-                    } else if (lang === 'fr') {
-                        elem.textContent = elem.dataset.fr;
-                    }
-                });
-
-                // Store preference
-                localStorage.setItem('preferredLang', lang);
-            });
-        });
-
-        // Load saved language preference
-        const savedLang = localStorage.getItem('preferredLang') || 'en';
-        if (savedLang !== 'en') {
-            document.querySelector(`[data-lang="${savedLang}"]`).click();
-        }
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href !== '#' && document.querySelector(href)) {
-                    e.preventDefault();
-                    document.querySelector(href).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
-
-    <!-- Project Modal -->
-    <div id="projectModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <div class="modal-body">
-                <h2 id="modal-title"></h2>
-                <div class="modal-meta">
-                    <span id="modal-date"></span>
-                    <span id="modal-type"></span>
-                </div>
-
-                <div id="modal-description"></div>
-
-                <!-- Media Section -->
-                <div id="modal-media" class="modal-media"></div>
-
-                <!-- Technologies -->
-                <div id="modal-technologies" class="modal-technologies"></div>
-
-                <!-- Code Snippet -->
-                <div id="modal-code" class="modal-code-section"></div>
-
-                <!-- Links -->
-                <div id="modal-links" class="modal-links"></div>
-            </div>
-        </div>
+<!-- ============ CURSUS (education path) ============ -->
+<section class="cursus" id="cursus">
+  <header class="sec-head">
+    <p class="sec-num">06</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Cursus</span><span lang="fr">Cursus</span></h2>
+      <p class="sec-sub">
+        <span lang="en">Education path, as a season calendar. Diplomas and transcripts available on request or linked below.</span>
+        <span lang="fr">Parcours de formation, façon calendrier de saison. Diplômes et relevés disponibles sur demande ou en lien ci-dessous.</span>
+      </p>
     </div>
+  </header>
+  <ol class="calendar" id="cursusList" aria-label="Education"><!-- rendered from content.js --></ol>
+</section>
 
-    <script>
+<!-- ============ QUOTE ============ -->
+<section class="quote quote--sm" aria-label="Quote">
+  <blockquote class="quote__t">
+    <span lang="en">Test like you fly.<br><em>Fly like you test.</em></span>
+    <span lang="fr">Teste comme tu voles.<br><em>Vole comme tu as testé.</em></span>
+  </blockquote>
+  <p class="quote__note">
+    <span lang="en">NASA test principle. Here it means: every claim on this page has a file behind it.</span>
+    <span lang="fr">Principe d'essai de la NASA. Ici : chaque affirmation de cette page a un document derrière elle.</span>
+  </p>
+</section>
 
-// Project data with details
-const projectsData = {
-    'flight-simulator': {
-        title: {
-            en: '3D Flight Simulator with Atmospheric Model',
-            fr: 'Simulateur de Vol 3D avec Modèle Atmosphérique'
-        },
-        type: {
-            en: 'Simulation',
-            fr: 'Simulation'
-        },
-        date: {
-            en: 'February 2024 - Present',
-            fr: 'Février 2024 - Présent'
-        },
-        description: {
-            en: 'Developed a comprehensive 3D flight simulator with realistic atmospheric modeling, wind effects, and aerodynamic parameter testing. The simulator features advanced physics calculations, real-time flight dynamics visualization, and serves as a platform for autopilot development and PID gain tuning. Implements ISA atmosphere model, turbulence effects, and customizable aircraft parameters.',
-            fr: 'Développé un simulateur de vol 3D complet avec modélisation atmosphérique réaliste, effets de vent et tests de paramètres aérodynamiques. Le simulateur comprend des calculs physiques avancés, une visualisation de la dynamique de vol en temps réel et sert de plateforme pour le développement d autopilote et le réglage des gains PID.'
-        },
-        technologies: ['Python', 'Pygame', 'NumPy', 'Flight Dynamics', 'Control Systems', 'Atmospheric Modeling'],
-        images: [
-            // Add your image URLs here
-             'mavsim1.png',
-        ],
-        videos: [
-            // Add your video URLs here
-             'mavsim.mp4'
-        ],
-        code: ``,
-        links: [
-            {
-                text: 'GitHub Repository',
-                url: 'https://github.com/Mamanouu/Small-unmanned-aircraft-theory-and-practice/tree/main',
-                icon: 'github'
-            },
-            {
-                text: 'Live Demo',
-                url: '#',
-                icon: 'external'
-            }
-        ]
-    },
-    'rocket-avionics': {
-        title: {
-            en: 'Competition Rocket Avionics System',
-            fr: 'Système Avionique pour Fusée de Compétition'
-        },
-        type: {
-            en: 'Hardware/Software',
-            fr: 'Matériel/Logiciel'
-        },
-        date: {
-            en: 'September 2024 - June 2025',
-            fr: 'Septembre 2024 - Juin 2025'
-        },
-        description: {
-            en: 'Designed and implemented a complete avionics system and ground station control for a competitive scientific rocket including onboard flight computer software in C++ and ground control station. Developed embedded systems for telemetry data acquisition, real-time sensor processing, flight state estimation, and wireless communication. Created Python/C++ ground station software for mission monitoring and data visualization.',
-            fr: 'Conçu et mis en œuvre un système avionique complet et une station de control au sol pour une fusée scientifique de compétition comprenant un logiciel embarqué en C++ et une station de contrôle au sol. Développé des systèmes embarqués pour l acquisition de données de télémétrie, le traitement en temps réel des capteurs et la communication sans fil.'
-        },
-        technologies: ['C++', 'Python', 'Embedded Systems', 'Telemetry', 'IMU', 'GPS', 'Real-time Systems'],
-        images: ['Avionics bay.png',
-                 'Avionics bay2.png',
-                 'Flight computer.png',
-                 'GCS Boitier.png',
-                 'GCS Boitier2.png',
-                 'GCS GUI.png',
-                 'GCS GUI2.png'
-        ],
-        videos: ['GCS.mp4','imu.MOV'],
-        code:'',
-        links: [
-            {
-                text: 'GitHub Repository',
-                url: 'https://github.com/Mamanouu/Scientific-Rokcet-Ground-Control-Station',
-                icon: 'github'
-            }
-        ]
-    },
-    'airfoil-noise': {
-        title: {
-            en: 'Airfoil Self-Noise Prediction',
-            fr: 'Prédiction du Bruit Auto-généré des Profils Aérodynamiques'
-        },
-        type: {
-            en: 'Machine Learning',
-            fr: 'Apprentissage Automatique'
-        },
-        date: {
-            en: 'December 2025',
-            fr: 'Décembre 2025'
-        },
-        description: {
-            en: 'Developed machine learning models to predict scaled sound pressure levels from aeroacoustic data on a 1052-sample dataset. Implemented multiple regression algorithms including Random Forest, Gradient Boosting, and Neural Networks. Performed extensive feature engineering and hyperparameter optimization to achieve high prediction accuracy for noise levels based on airfoil geometry and flow conditions.',
-            fr: 'Développé des modèles d apprentissage automatique pour prédire les niveaux de pression acoustique à partir de données aéroacoustiques sur un ensemble de 1052 échantillons. Mis en œuvre plusieurs algorithmes de régression et optimisation des hyperparamètres.'
-        },
-        technologies: ['Python', 'Scikit-learn', 'Pandas', 'Matplotlib', 'Regression', 'Feature Engineering'],
-        images: [],
-        videos: [],
-        code: ``,
-        links: [
-            {
-                text: 'GitHub Repository',
-                url: 'https://github.com/Mamanouu/Airfoil-Noise-Prediction-ML',
-                icon: 'github'
-            },
-            {
-                text: 'UCI Dataset',
-                url: 'https://archive.ics.uci.edu/ml/datasets/Airfoil+Self-Noise',
-                icon: 'external'
-            }
-        ]
-    },
-    'Reverse Engineering and 3D modeling': {
-        title: {
-            en: 'Computer Aided Design & reverse engineering',
-            fr: 'Conception Assistée par Ordinateur et rétro-ingénierie'
-        },
-        type: {
-            en: 'CAD',
-            fr: 'CAO'
-        },
-        date: {
-            en: 'September 2024',
-            fr: 'Septembre 2024'
-        },
-        description: {
-            en: 'Conception and Design of mechanical parts and reverse engineering aircrafts and drones from photos.',
-            fr: "Conception et dessin de pièces mécaniques, rétro-ingénierie d'aéronefs et de drones à partir de photos."
-        },
-        technologies: ['CAD', 'Solidworks', 'CATIA V5'],
-        images: ['shahid1.png', 'Shahid2.png', 'Bielle.png', 'Arbre.png'],
-        videos: ["Cessna.mp4"],
-        code: ``,
-        links: [
-            {
-                text: '',
-                url: '',
-                icon: ''
-            },
-            {
-                text: '',
-                url: '',
-                icon: ''
-            }
-        ]
-    }
-};
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="certs" id="certifications">
+  <header class="sec-head">
+    <p class="sec-num">07</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Certifications</span><span lang="fr">Certifications</span></h2>
+      <p class="sec-sub">
+        <span lang="en">Each one with the certificate file and, when the issuer offers it, an official verification link.</span>
+        <span lang="fr">Chacune avec le certificat et, quand l'organisme le propose, un lien de vérification officiel.</span>
+      </p>
+    </div>
+  </header>
+  <div class="cert-grid" id="certList"><!-- rendered from content.js --></div>
+</section>
 
-// Modal functionality
-const modal = document.getElementById('projectModal');
-const modalClose = document.querySelector('.modal-close');
+<!-- ============ LANGUAGES ============ -->
+<section class="langs" id="languages">
+  <header class="sec-head">
+    <p class="sec-num">08</p>
+    <div>
+      <h2 class="sec-title"><span lang="en">Languages</span><span lang="fr">Langues</span></h2>
+      <p class="sec-sub">
+        <span lang="en">Levels on the CEFR scale (A1 to C2).</span>
+        <span lang="fr">Niveaux selon le CECRL (A1 à C2).</span>
+      </p>
+    </div>
+  </header>
+  <div class="lang-list" id="langList"><!-- rendered from content.js --></div>
+</section>
 
-// Get current language
-function getCurrentLanguage() {
-    return document.documentElement.getAttribute('data-lang') || 'en';
-}
+<!-- ============ CONTACT: start lights ============ -->
+<section class="contact" id="contact">
+  <div class="lights" id="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p class="contact__kicker" id="lightsMsg">
+    <span lang="en">Lights out and away we go</span><span lang="fr">Extinction des feux, c'est parti</span>
+  </p>
+  <h2 class="contact__title"><span lang="en">Let's talk<br>engineering.</span><span lang="fr">Parlons<br>ingénierie.</span></h2>
+  <p class="contact__sub">
+    <span lang="en">Open to internships and work-study positions in aerospace and automotive design. Reply within 48 h.</span>
+    <span lang="fr">Ouvert aux stages et alternances en conception aéronautique et automobile. Réponse sous 48 h.</span>
+  </p>
+  <div class="mail">
+    <a class="mail__addr" id="mail" href="mailto:prenom.nom@exemple.fr"><span class="ph">prenom.nom@exemple.fr</span></a>
+    <button class="btn btn--ghost btn--sm" id="copyBtn" type="button"><span lang="en">Copy</span><span lang="fr">Copier</span></button>
+    <span class="mail__msg" id="copyMsg" role="status"></span>
+  </div>
+  <div class="contact__links">
+    <a class="btn btn--red" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn--ghost" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn btn--ghost" href="assets/cv.pdf" download>CV (PDF) ↓</a>
+  </div>
+</section>
 
-// Open modal with project details
-function openProjectModal(projectId) {
-    const project = projectsData[projectId];
-    if (!project) return;
+</main>
 
-    const lang = getCurrentLanguage();
+<footer class="foot">
+  <span>© <span id="year"></span> Abderrahmene <span class="ph">[Nom]</span></span>
+  <span><span lang="en">Hosted on GitHub Pages</span><span lang="fr">Hébergé sur GitHub Pages</span></span>
+  <a href="#top"><span lang="en">Back to top ↑</span><span lang="fr">Haut de page ↑</span></a>
+</footer>
 
-    // Set title
-    document.getElementById('modal-title').textContent = project.title[lang];
+<!-- ============ CASE STUDY MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal__panel">
+    <button class="modal__close" id="mClose" type="button" aria-label="Close">ESC ✕</button>
+    <div id="mBody"></div>
+  </div>
+</div>
 
-    // Set meta information
-    document.getElementById('modal-date').innerHTML = `<strong>📅</strong> ${project.date[lang]}`;
-    document.getElementById('modal-type').innerHTML = `<strong>🏷️</strong> ${project.type[lang]}`;
-
-    // Set description
-    document.getElementById('modal-description').innerHTML = `<p>${project.description[lang]}</p>`;
-
-    // Add media (images and videos)
-    const mediaContainer = document.getElementById('modal-media');
-    mediaContainer.innerHTML = '';
-
-    if (project.images && project.images.length > 0) {
-        project.images.forEach(img => {
-            mediaContainer.innerHTML += `<img src="${img}" alt="Project screenshot">`;
-        });
-    }
-
-    if (project.videos && project.videos.length > 0) {
-        project.videos.forEach(video => {
-            mediaContainer.innerHTML += `<video controls src="${video}"></video>`;
-        });
-    }
-
-    if ((project.images && project.images.length === 0) && (project.videos && project.videos.length === 0)) {
-        mediaContainer.style.display = 'none';
-    } else {
-        mediaContainer.style.display = 'grid';
-    }
-
-    // Add technologies
-    const techContainer = document.getElementById('modal-technologies');
-    if (project.technologies && project.technologies.length > 0) {
-        techContainer.innerHTML = `<h3>${lang === 'en' ? 'Technologies Used' : 'Technologies Utilisées'}</h3>`;
-        project.technologies.forEach(tech => {
-            techContainer.innerHTML += `<span class="tech-badge">${tech}</span>`;
-        });
-        techContainer.style.display = 'flex';
-    } else {
-        techContainer.style.display = 'none';
-    }
-
-    // Add code snippet
-    const codeContainer = document.getElementById('modal-code');
-    if (project.code) {
-        codeContainer.innerHTML = `
-            <h3>${lang === 'en' ? 'Code Example' : 'Exemple de Code'}</h3>
-            <pre><code>${escapeHtml(project.code)}</code></pre>
-        `;
-        codeContainer.style.display = 'block';
-    } else {
-        codeContainer.style.display = 'none';
-    }
-
-    // Add links
-    const linksContainer = document.getElementById('modal-links');
-    if (project.links && project.links.length > 0) {
-        linksContainer.innerHTML = `<h3>${lang === 'en' ? 'Project Links' : 'Liens du Projet'}</h3>`;
-        project.links.forEach(link => {
-            const icon = link.icon === 'github' ? 
-                '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>' :
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
-
-            linksContainer.innerHTML += `
-                <a href="${link.url}" class="modal-link-btn" target="_blank" rel="noopener">
-                    ${icon}
-                    ${link.text}
-                </a>
-            `;
-        });
-        linksContainer.style.display = 'flex';
-    } else {
-        linksContainer.style.display = 'none';
-    }
-
-    // Show modal
-    modal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-}
-
-// Helper function to escape HTML
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-// Close modal
-function closeModal() {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-
-// Event listeners
-modalClose.addEventListener('click', closeModal);
-
-window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        closeModal();
-    }
-});
-
-// Close on Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.style.display === 'block') {
-        closeModal();
-    }
-});
-
-// Add click events to project cards
-document.addEventListener('DOMContentLoaded', () => {
-    const projectCards = document.querySelectorAll('.project-card');
-    const projectIds = ['flight-simulator', 'rocket-avionics', 'airfoil-noise', 'Reverse Engineering and 3D modeling'];
-
-    projectCards.forEach((card, index) => {
-        if (projectIds[index]) {
-            card.addEventListener('click', () => {
-                openProjectModal(projectIds[index]);
-            });
-
-            // Add keyboard accessibility
-            card.setAttribute('tabindex', '0');
-            card.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openProjectModal(projectIds[index]);
-                }
-            });
-        }
-    });
-});
-
-    </script>
-
-    <script>
-        // Function to open CV PDF
-        function openCV() {
-            // Replace 'YOUR_CV_URL_HERE' with your actual CV PDF URL
-            // You can host it on Google Drive, Dropbox, GitHub Pages, or any web server
-            const cvUrl = 'https://github.com/Mamanouu/Ahmed-Abderrahmene-ISLI-Portfolio/blob/main/CV.pdf'; // e.g., 'https://example.com/cv.pdf'
-
-            if (cvUrl === 'YOUR_CV_URL_HERE') {
-                alert('⚠️ Please update the CV URL in the HTML file.\n\nInstructions:\n1. Host your CV PDF online (Google Drive, Dropbox, GitHub, etc.)\n2. Open the HTML file in an editor\n3. Find the line: const cvUrl = \'YOUR_CV_URL_HERE\'\n4. Replace it with your PDF URL\n\nExample:\nconst cvUrl = \'https://drive.google.com/file/d/YOUR_FILE_ID/view\';');
-                return;
-            }
-
-            window.open(cvUrl, '_blank');
-        }
-    </script>
+<script src="content.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
