@@ -52,6 +52,10 @@
   if (!PROJECTS.length) {
     list.innerHTML = `<p class="missions__empty">${t({ en: 'First mission in preparation.', fr: 'Première mission en préparation.' })}</p>`;
   }
+  const mediaCount = i => {
+    const n = (C.showroom || []).filter(it => it.src && it.mission === i + 1 && it.type !== 'link').length;
+    return n ? ` · ${n} ${t({ en: n > 1 ? 'photos & videos' : 'photo/video', fr: n > 1 ? 'photos et vidéos' : 'photo/vidéo' })}` : '';
+  };
   PROJECTS.forEach((p, i) => {
     const n = String(i + 1).padStart(2, '0');
     const st = STATUS[p.status] || STATUS.planned;
@@ -73,7 +77,7 @@
         <p class="mission__outcome">${t(p.outcome)}</p>
         <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${t(r.v)}</b></div>`).join('')}</div>
         <div class="chips">${p.stack.map(s => `<span class="chip">${fmt(s)}</span>`).join('')}</div>
-        <button class="btn btn--red mission__cta" type="button" data-open="${i}">${t({ en: 'Case study', fr: 'Étude de cas' })} <span aria-hidden="true">→</span></button>
+        <button class="btn btn--red mission__cta" type="button" data-open="${i}">${t({ en: 'Case study', fr: 'Étude de cas' })}${mediaCount(i)} <span aria-hidden="true">→</span></button>
       </div>`;
     list.appendChild(el);
   });
@@ -175,6 +179,16 @@
     ['results', { en: 'Sector 3', fr: 'Secteur 3' }, { en: 'Results', fr: 'Résultats' }],
     ['next', { en: 'Pit wall', fr: 'Stand' }, { en: 'Next lap', fr: 'Tour suivant' }]
   ];
+  /* all showroom photos/videos of one mission, shown inside its case study */
+  const mediaOf = i => SHOW.filter(it => it.src && it.mission === i + 1 && it.type !== 'link');
+  const gallery = i => {
+    const items = mediaOf(i);
+    if (!items.length) return '';
+    return `<div class="sector sector--gallery"><div class="sector__k">${t({ en: 'Photos & videos', fr: 'Photos et vidéos' })}<i></i></div>
+      <div class="m-gallery">${items.map(it => `<figure>${it.type === 'video'
+        ? `<video src="${esc(it.src)}#t=0.5" controls muted playsinline preload="metadata"></video>`
+        : `<img src="${esc(it.src)}" alt="" loading="lazy">`}<figcaption>${t(it.title)}</figcaption></figure>`).join('')}</div></div>`;
+  };
   const openModal = i => {
     const p = PROJECTS[i], n = String(i + 1).padStart(2, '0');
     mBody.innerHTML = `
@@ -185,7 +199,8 @@
       <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${t(r.v)}</b></div>`).join('')}</div>
       ${SECT.map(([k, a, b]) => `<div class="sector"><div class="sector__k">${t(a)}<br>${t(b)}<i></i></div><p>${t(p.sectors[k])}</p></div>`).join('')}
       <div class="sector"><div class="sector__k">${t({ en: 'Files', fr: 'Fichiers' })}<i></i></div>
-        <div class="m-links">${(p.links || []).map(l => proofBtn(l.href, l.label)).join('')}</div></div>`;
+        <div class="m-links">${(p.links || []).map(l => proofBtn(l.href, l.label)).join('')}</div></div>
+      ${gallery(i)}`;
     lastFocus = document.activeElement;
     modal.hidden = false; document.body.classList.add('locked');
     $('#mClose').focus();

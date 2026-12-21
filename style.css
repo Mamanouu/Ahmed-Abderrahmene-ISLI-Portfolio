@@ -210,6 +210,12 @@ section { scroll-margin-top: 72px; }
 .tile__cap b { font: 700 22px/1.1 var(--display); text-transform: uppercase; }
 .tile__cap > span:last-child:not(.tile__meta) { color: #bdbdbd; font-size: 15px; }
 video.m-img { width: 100%; }
+.sector--gallery { grid-template-columns: 1fr; }
+.m-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.m-gallery figure { margin: 0; background: #111; border: 1px solid var(--line); }
+.m-gallery img, .m-gallery video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+.m-gallery video { object-fit: contain; }
+.m-gallery figcaption { padding: 8px 10px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- cursus ---------- */
 .cursus { padding-bottom: 110px; background: var(--bg-2); }
