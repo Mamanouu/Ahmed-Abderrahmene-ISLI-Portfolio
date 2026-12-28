@@ -339,3 +339,27 @@ body.locked { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- diplomas & certifications carousel ---------- */
+.carousel { padding: 0 var(--pad); }
+.carousel__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 18px; scrollbar-width: thin; scrollbar-color: var(--red) transparent; }
+.carousel__track:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.carousel__track::-webkit-scrollbar { height: 6px; }
+.carousel__track::-webkit-scrollbar-thumb { background: var(--red); }
+.cred { flex: 0 0 clamp(270px, 30vw, 380px); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--bg-2); border: 1px solid var(--line); border-top: 2px solid var(--red); }
+.cred__media { display: block; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+.cred__media img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+a.cred__media:hover img { transform: scale(1.04); }
+.cred__ph { width: 100%; height: 100%; display: grid; place-items: center; background: repeating-linear-gradient(115deg, #111 0 26px, #151515 26px 52px); }
+.cred__ph b { font: 800 clamp(30px, 3.4vw, 44px) var(--display); text-transform: uppercase; color: #2a2a2e; letter-spacing: .04em; }
+.cred__body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 22px; flex: 1; }
+.cred__top { display: flex; justify-content: space-between; gap: 10px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cred__t { font: 700 24px/1.08 var(--display); text-transform: uppercase; }
+.cred__by { color: #bdbdbd; font-size: 15px; }
+.cred__score { font: 700 20px var(--display); color: var(--red); letter-spacing: .02em; }
+.cred__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.carousel__nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+.carousel__btn { width: 52px; height: 44px; border: 1px solid var(--line-2); background: none; color: #fff; font: 600 18px var(--mono); }
+.carousel__btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
+.carousel__btn:disabled { opacity: .3; cursor: default; }
+.mission__media:not(:has(img)) { background: repeating-linear-gradient(115deg, #0d0d0f 0 34px, #111114 34px 68px); }

@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ahmed Abderrahmene Isli · Mechanical Engineering · Aerospace × Motorsport</title>
+  <title>Ahmed Abderrahmene Isli · Mechanical design · Simulation · Flight dynamics</title>
   <meta name="claude:search" content="A one-page engineering portfolio template in a launch-site and race-team style: black full-bleed hero with speed streaks and telemetry readouts, huge condensed uppercase type and a racing red accent. Visitors scroll through project missions with case studies, a skill spec sheet with rev lights, an aerospace versus motorsport split, a timeline and a contact section with start lights.">
-  <meta name="description" content="Mechanical engineering student: aerospace structures, mechanisms and motorsport-grade design. CATIA V5, strength of materials, Python simulation.">
+  <meta name="description" content="Ahmed Abderrahmene Isli, L3 Aeronautical Mechanical Engineering student at Université de Toulouse: mechanical design (CATIA V5), numerical simulation, flight dynamics, Python.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <!--
   HOW TO EDIT
   - Text inside [brackets] or with class="ph" is a placeholder: replace it, then remove the brackets / class.
-  - Projects, showroom, certifications, languages and cursus all live in content.js (one entry per item).
+  - Projects, project media, diplomas & certifications, languages and cursus all live in content.js (one entry per item).
   - Proof files go in assets/projects, assets/certs, assets/cursus. See README.
   - Skill rev-lights: set data-level="0..10" on each .rev (empty = not set yet).
   - Every visible text exists twice: <span lang="en"> and <span lang="fr">.
   - Hero image: replace assets/hero-placeholder.svg (or change --hero-img in style.css).
 -->
 
-<a class="skip" href="#missions">Skip to content</a>
+<a class="skip" href="#projects">Skip to content</a>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -31,11 +31,11 @@
     <span class="brand__name">AHMED ABDERRAHMENE ISLI</span>
   </a>
   <nav class="nav__links" id="navLinks" aria-label="Main">
-    <a href="#missions"><span lang="en">Missions</span><span lang="fr">Missions</span></a>
-    <a href="#capabilities"><span lang="en">Capabilities</span><span lang="fr">Compétences</span></a>
-    <a href="#showroom"><span lang="en">Showroom</span><span lang="fr">Showroom</span></a>
-    <a href="#cursus"><span lang="en">Cursus</span><span lang="fr">Cursus</span></a>
-    <a href="#certifications"><span lang="en">Certifications</span><span lang="fr">Certifications</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a>
+    <a href="#capabilities"><span lang="en">Skills</span><span lang="fr">Compétences</span></a>
+    <a href="#profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+    <a href="#cursus"><span lang="en">Path</span><span lang="fr">Parcours</span></a>
+    <a href="#credentials"><span lang="en">Diplomas</span><span lang="fr">Diplômes</span></a>
     <a href="#languages"><span lang="en">Languages</span><span lang="fr">Langues</span></a>
     <a href="#contact"><span lang="en">Contact</span><span lang="fr">Contact</span></a>
   </nav>
@@ -56,19 +56,19 @@
 
   <div class="hero__content">
     <p class="eyebrow"><span class="dot"></span>
-      <span lang="en">Mechanical engineering // Aerospace × Motorsport</span>
-      <span lang="fr">Génie mécanique // Aéronautique × Sport auto</span>
+      <span lang="en">Mechanical design // Numerical simulation // Flight dynamics</span>
+      <span lang="fr">Conception mécanique // Simulation numérique // Dynamique du vol</span>
     </p>
     <h1 class="hero__title">  
       <span lang="en">Calculated<br>to fail-safe.<br><em>Machined to perform.</em></span>
       <span lang="fr">Calculé<br>pour la fiabilité<br><em>Usiné pour la performance.</em></span>
     </h1>
     <p class="hero__lead">
-      <span lang="en">Mechanical engineering student. I design light parts, check them by hand and by simulation, and document every step.</span>
-      <span lang="fr">Étudiant en génie mécanique. Je conçois des pièces légères, je les vérifie à la main et en simulation, et je documente chaque étape.</span>
+      <span lang="en">L3 student in Aeronautical Mechanical Engineering at Université de Toulouse, with a double profile in mechanical engineering and programming.</span>
+      <span lang="fr">Étudiant en L3 Génie mécanique aéronautique à l'Université de Toulouse, avec un double profil en génie mécanique et en programmation.</span>
     </p>
     <div class="hero__cta">
-      <a class="btn btn--red" href="#missions"><span lang="en">View missions</span><span lang="fr">Voir les missions</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--red" href="#projects"><span lang="en">View projects</span><span lang="fr">Voir les projets</span> <span aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="#contact"><span lang="en">Get in touch</span><span lang="fr">Me contacter</span></a>
     </div>
   </div>
@@ -82,16 +82,7 @@
     <div class="tm tm--bar"><span class="tm__k">THROTTLE</span><span class="bar"><i id="tThr"></i></span></div>
     <div class="tm tm--loc"><span class="tm__k">BASE</span><span class="tm__v">TOULOUSE · 43.60°N 1.44°E</span></div>
   </div>
-  <a class="scroll" href="#stats" aria-label="Scroll down"><span></span></a>
-</section>
-
-<!-- ============ STATS ============ -->
-<section class="stats" id="stats" aria-label="Key numbers">
-  <!-- data-from = counted automatically from content.js. data-count = a number you set by hand (empty = placeholder). -->
-  <div class="stat"><b class="stat__n" data-from="missions">0</b><span lang="en">Missions completed</span><span lang="fr">Missions terminées</span></div>
-  <div class="stat"><b class="stat__n" data-count="">[x]</b><span lang="en">CAD parts &amp; assemblies</span><span lang="fr">Pièces &amp; assemblages CAO</span></div>
-  <div class="stat"><b class="stat__n" data-from="certifications">0</b><span lang="en">Certifications</span><span lang="fr">Certifications</span></div>
-  <div class="stat"><b class="stat__n" data-from="languages">0</b><span lang="en">Languages</span><span lang="fr">Langues</span></div>
+  <a class="scroll" href="#projects" aria-label="Scroll down"><span></span></a>
 </section>
 
 <!-- ============ QUOTE ============ -->
@@ -107,74 +98,59 @@
   </p>
 </section>
 
-<!-- ============ MISSIONS (projects) ============ -->
-<section class="missions" id="missions">
+<!-- ============ PROJECTS ============ -->
+<section class="missions" id="projects">
   <header class="sec-head">
     <p class="sec-num">01</p>
     <div>
-      <h2 class="sec-title"><span lang="en">Missions</span><span lang="fr">Missions</span></h2>
+      <h2 class="sec-title"><span lang="en">Projects</span><span lang="fr">Projets</span></h2>
       <p class="sec-sub">
-        <span lang="en">One project, one full case: requirements, method, results, files. Added only when finished.</span>
-        <span lang="fr">Un projet, un dossier complet : besoin, méthode, résultats, fichiers. Ajouté seulement une fois terminé.</span>
+        <span lang="en">One project, one full case: requirements, method, results, photos and files.</span>
+        <span lang="fr">Un projet, un dossier complet : besoin, méthode, résultats, photos et fichiers.</span>
       </p>
     </div>
   </header>
   <div id="missionList"><!-- rendered from content.js --></div>
 </section>
 
-<!-- ============ SHOWROOM (photos, renders, videos, links) ============ -->
-<section class="showroom" id="showroom">
-  <header class="sec-head">
-    <p class="sec-num">02</p>
-    <div>
-      <h2 class="sec-title"><span lang="en">Showroom</span><span lang="fr">Showroom</span></h2>
-      <p class="sec-sub">
-        <span lang="en">Renders, drawings, prototypes and test footage. What the parts actually look like.</span>
-        <span lang="fr">Rendus, mises en plan, prototypes et vidéos d'essai. Les pièces telles qu'elles sont.</span>
-      </p>
-    </div>
-  </header>
-  <div class="wall" id="wall"><!-- rendered from content.js --></div>
-</section>
-
 <!-- ============ CAPABILITIES (rev lights) ============ -->
 <section class="caps" id="capabilities">
   <header class="sec-head">
-    <p class="sec-num">03</p>
+    <p class="sec-num">02</p>
     <div>
       <h2 class="sec-title"><span lang="en">Technical spec</span><span lang="fr">Fiche technique</span></h2>
       <p class="sec-sub">
-        <span lang="en">Rev lights show the level. Each line is backed by a mission or a certificate.</span>
-        <span lang="fr">Les témoins de régime montrent le niveau. Chaque ligne est appuyée par une mission ou un certificat.</span>
+        <span lang="en">Rev lights show the level. Each line is backed by a project, a course or a certificate.</span>
+        <span lang="fr">Les témoins de régime montrent le niveau. Chaque ligne est appuyée par un projet, un cours ou un certificat.</span>
       </p>
     </div>
   </header>
 
   <div class="spec">
     <div class="spec__group">
-      <h3 class="spec__h"><span class="code">CH-01</span><span lang="en">Design &amp; CAD</span><span lang="fr">Conception &amp; CAO</span></h3>
+      <h3 class="spec__h"><span class="code">CH-01</span><span lang="en">Design (CAD)</span><span lang="fr">Conception (CAO)</span></h3>
       <div class="spec__row"><span lang="en">CATIA V5 · SolidWorks</span><span lang="fr">CATIA V5 · SolidWorks</span><span class="rev" data-level="6"></span></div>
-      <div class="spec__row"><span lang="en">Reverse engineering from photos</span><span lang="fr">Rétro-ingénierie à partir de photos</span><span class="rev" data-level="6"></span></div>
-      <div class="spec__row"><span lang="en">Technical drawing · ISO GPS</span><span lang="fr">Mise en plan · ISO GPS</span><span class="rev" data-level="3"></span></div>
+      <div class="spec__row"><span lang="en">Technical drawing · ISO GPS tolerancing</span><span lang="fr">Mise en plan · cotation ISO GPS</span><span class="rev" data-level="4"></span></div>
+      <div class="spec__row"><span lang="en">Reverse engineering</span><span lang="fr">Rétro-ingénierie</span><span class="rev" data-level="6"></span></div>
     </div>
     <div class="spec__group">
-      <h3 class="spec__h"><span class="code">CH-02</span><span lang="en">Flight physics &amp; structures</span><span lang="fr">Physique du vol &amp; structures</span></h3>
-      <div class="spec__row"><span lang="en">Flight dynamics · atmosphere models</span><span lang="fr">Mécanique du vol · modèles atmosphériques</span><span class="rev" data-level="6"></span></div>
-      <div class="spec__row"><span lang="en">Strength of materials</span><span lang="fr">RDM</span><span class="rev" data-level="4"></span></div>
-      <div class="spec__row"><span lang="en">FEA</span><span lang="fr">Éléments finis</span><span class="rev" data-level="2"></span></div>
-    </div>
-    <div class="spec__group">
-      <h3 class="spec__h"><span class="code">CH-03</span><span lang="en">Code &amp; data</span><span lang="fr">Code &amp; données</span></h3>
-      <div class="spec__row"><span lang="en">Python · NumPy · Matplotlib</span><span lang="fr">Python · NumPy · Matplotlib</span><span class="rev" data-level="7"></span></div>
-      <div class="spec__row"><span lang="en">Machine learning · scikit-learn · Pandas</span><span lang="fr">Machine learning · scikit-learn · Pandas</span><span class="rev" data-level="6"></span></div>
+      <h3 class="spec__h"><span class="code">CH-02</span><span lang="en">Calculation &amp; simulation</span><span lang="fr">Calcul &amp; simulation</span></h3>
+      <div class="spec__row"><span lang="en">Strength of materials · RDM7</span><span lang="fr">RDM · RDM7</span><span class="rev" data-level="5"></span></div>
+      <div class="spec__row"><span lang="en">Finite elements (basics)</span><span lang="fr">Éléments finis (notions)</span><span class="rev" data-level="2"></span></div>
+      <div class="spec__row"><span lang="en">Flight dynamics · 6-DOF simulation</span><span lang="fr">Dynamique du vol · simulation 6 DDL</span><span class="rev" data-level="6"></span></div>
       <div class="spec__row"><span lang="en">MATLAB / Simulink</span><span lang="fr">MATLAB / Simulink</span><span class="rev" data-level="4"></span></div>
-      <div class="spec__row"><span lang="en">Git · GitHub</span><span lang="fr">Git · GitHub</span><span class="rev" data-level="4"></span></div>
     </div>
     <div class="spec__group">
-      <h3 class="spec__h"><span class="code">CH-04</span><span lang="en">Avionics &amp; embedded</span><span lang="fr">Avionique &amp; embarqué</span></h3>
-      <div class="spec__row"><span lang="en">C++ on a flight computer</span><span lang="fr">C++ sur calculateur de vol</span><span class="rev" data-level="4"></span></div>
-      <div class="spec__row"><span lang="en">Telemetry · IMU · GPS</span><span lang="fr">Télémesure · IMU · GPS</span><span class="rev" data-level="5"></span></div>
-      <div class="spec__row"><span lang="en">Ground station software · GUI</span><span lang="fr">Logiciel de station sol · IHM</span><span class="rev" data-level="6"></span></div>
+      <h3 class="spec__h"><span class="code">CH-03</span><span lang="en">Manufacturing</span><span lang="fr">Fabrication</span></h3>
+      <div class="spec__row"><span lang="en">CNC machining · Sinumerik Operate / SinuTrain</span><span lang="fr">Usinage CN · Sinumerik Operate / SinuTrain</span><span class="rev" data-level="3"></span></div>
+      <div class="spec__row"><span lang="en">Additive manufacturing</span><span lang="fr">Fabrication additive</span><span class="rev" data-level="2"></span></div>
+    </div>
+    <div class="spec__group">
+      <h3 class="spec__h"><span class="code">CH-04</span><span lang="en">Programming</span><span lang="fr">Programmation</span></h3>
+      <div class="spec__row"><span lang="en">Python · NumPy · Pandas · Matplotlib · scikit-learn</span><span lang="fr">Python · NumPy · Pandas · Matplotlib · scikit-learn</span><span class="rev" data-level="7"></span></div>
+      <div class="spec__row"><span lang="en">C++ (embedded)</span><span lang="fr">C++ (embarqué)</span><span class="rev" data-level="4"></span></div>
+      <div class="spec__row"><span lang="en">Fortran · SQL · HTML</span><span lang="fr">Fortran · SQL · HTML</span><span class="rev" data-level="3"></span></div>
+      <div class="spec__row"><span lang="en">Git · GitHub</span><span lang="fr">Git · GitHub</span><span class="rev" data-level="4"></span></div>
     </div>
   </div>
 </section>
@@ -182,7 +158,7 @@
 <!-- ============ PROFILE ============ -->
 <section class="profile" id="profile">
   <header class="sec-head">
-    <p class="sec-num">04</p>
+    <p class="sec-num">03</p>
     <div>
       <h2 class="sec-title"><span lang="en">Profile</span><span lang="fr">Profil</span></h2>
     </div>
@@ -194,12 +170,12 @@
         <span lang="fr">D'abord le calcul à la main. Puis la simulation. Puis le métal.</span>
       </p>
       <p>
-        <span lang="en">I'm a student in the Bachelor's in Aeronautical Mechanical Engineering at Université de Toulouse. I like parts that must be lighter, stiffer and simpler to build at the same time, whether they fly or race.</span>
-        <span lang="fr">Je suis étudiant en Licence Génie Mécanique en Aéronautique à l'Université de Toulouse. J'aime les pièces qui doivent être à la fois plus légères, plus rigides et plus simples à fabriquer, qu'elles volent ou qu'elles roulent.</span>
+        <span lang="en">I'm an L3 student in Aeronautical Mechanical Engineering at Université de Toulouse, with a double profile in mechanical engineering and programming: CAD and strength of materials on one side, Python, C++ and simulation on the other.</span>
+        <span lang="fr">Je suis étudiant en L3 Génie mécanique aéronautique à l'Université de Toulouse, avec un double profil en génie mécanique et en programmation : CAO et RDM d'un côté, Python, C++ et simulation de l'autre.</span>
       </p>
       <p>
-        <span lang="en">Looking for: <span class="ph">[a work-study (alternance) in structure design or stress, from Sept. 2027]</span>.</span>
-        <span lang="fr">Je recherche : <span class="ph">[une alternance en conception ou calcul de structures, à partir de sept. 2027]</span>.</span>
+        <span lang="en">Internship: available now. Work-study (alternance): from September 2027.</span>
+        <span lang="fr">Stage : disponible dès maintenant. Alternance : à partir de septembre 2027.</span>
       </p>
     </div>
 
@@ -209,12 +185,12 @@
 <!-- ============ CURSUS (education path) ============ -->
 <section class="cursus" id="cursus">
   <header class="sec-head">
-    <p class="sec-num">05</p>
+    <p class="sec-num">04</p>
     <div>
-      <h2 class="sec-title"><span lang="en">Cursus</span><span lang="fr">Cursus</span></h2>
+      <h2 class="sec-title"><span lang="en">Path</span><span lang="fr">Parcours</span></h2>
       <p class="sec-sub">
-        <span lang="en">Education path, as a season calendar. Diplomas and transcripts available on request or linked below.</span>
-        <span lang="fr">Parcours de formation, façon calendrier de saison. Diplômes et relevés disponibles sur demande ou en lien ci-dessous.</span>
+        <span lang="en">Education and experience, as a season calendar.</span>
+        <span lang="fr">Formation et expérience, façon calendrier de saison.</span>
       </p>
     </div>
   </header>
@@ -233,25 +209,31 @@
   </p>
 </section>
 
-<!-- ============ CERTIFICATIONS ============ -->
-<section class="certs" id="certifications">
+<!-- ============ DIPLOMAS & CERTIFICATIONS (carousel) ============ -->
+<section class="certs" id="credentials">
   <header class="sec-head">
-    <p class="sec-num">06</p>
+    <p class="sec-num">05</p>
     <div>
-      <h2 class="sec-title"><span lang="en">Certifications</span><span lang="fr">Certifications</span></h2>
+      <h2 class="sec-title"><span lang="en">Diplomas &amp; certifications</span><span lang="fr">Diplômes &amp; certifications</span></h2>
       <p class="sec-sub">
-        <span lang="en">Each one with the certificate file and, when the issuer offers it, an official verification link.</span>
-        <span lang="fr">Chacune avec le certificat et, quand l'organisme le propose, un lien de vérification officiel.</span>
+        <span lang="en">Scroll or use the arrows. Click a certificate to open the PDF.</span>
+        <span lang="fr">Faites défiler ou utilisez les flèches. Cliquez sur un certificat pour ouvrir le PDF.</span>
       </p>
     </div>
   </header>
-  <div class="cert-grid" id="certList"><!-- rendered from content.js --></div>
+  <div class="carousel">
+    <div class="carousel__track" id="credTrack" tabindex="0" aria-label="Diplomas and certifications"><!-- rendered from content.js --></div>
+    <div class="carousel__nav">
+      <button class="carousel__btn" id="credPrev" type="button" aria-label="Previous">←</button>
+      <button class="carousel__btn" id="credNext" type="button" aria-label="Next">→</button>
+    </div>
+  </div>
 </section>
 
 <!-- ============ LANGUAGES ============ -->
 <section class="langs" id="languages">
   <header class="sec-head">
-    <p class="sec-num">07</p>
+    <p class="sec-num">06</p>
     <div>
       <h2 class="sec-title"><span lang="en">Languages</span><span lang="fr">Langues</span></h2>
       <p class="sec-sub">
@@ -273,8 +255,8 @@
   </p>
   <h2 class="contact__title"><span lang="en">Let's talk<br>engineering.</span><span lang="fr">Parlons<br>ingénierie.</span></h2>
   <p class="contact__sub">
-    <span lang="en">Open to internships and work-study positions in aerospace and automotive design. Reply within 48 h.</span>
-    <span lang="fr">Ouvert aux stages et alternances en conception aéronautique et automobile. Réponse sous 48 h.</span>
+    <span lang="en">Internship: available now. Work-study: from September 2027. Reply within 48 h.</span>
+    <span lang="fr">Stage : disponible dès maintenant. Alternance : à partir de septembre 2027. Réponse sous 48 h.</span>
   </p>
   <div class="mail">
     <a class="mail__addr" id="mail" href="mailto:abdoustudyaero@gmail.com">abdoustudyaero@gmail.com</a>
@@ -291,7 +273,7 @@
 </main>
 
 <footer class="foot">
-  <span>© <span id="year"></span> Abderrahmene Isli</span>
+  <span>© <span id="year"></span> Ahmed Abderrahmene Isli</span>
   <span><span lang="en">Hosted on GitHub Pages</span><span lang="fr">Hébergé sur GitHub Pages</span></span>
   <a href="#top"><span lang="en">Back to top ↑</span><span lang="fr">Haut de page ↑</span></a>
 </footer>
@@ -304,7 +286,7 @@
   </div>
 </div>
 
-<script src="content.js?v=4"></script>
-<script src="script.js?v=4"></script>
+<script src="content.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

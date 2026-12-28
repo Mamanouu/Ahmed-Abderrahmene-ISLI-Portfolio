@@ -15,7 +15,7 @@
   const STATUS = {
     planned: { cls: '', en: 'Planned', fr: 'Prévu' },
     live: { cls: 'status--live', en: 'In progress', fr: 'En cours' },
-    done: { cls: 'status--done', en: 'Mission complete', fr: 'Mission accomplie' }
+    done: { cls: 'status--done', en: 'Completed', fr: 'Terminé' }
   };
 
   /* ---------- language ---------- */
@@ -50,7 +50,7 @@
   /* ---------- missions ---------- */
   const list = $('#missionList');
   if (!PROJECTS.length) {
-    list.innerHTML = `<p class="missions__empty">${t({ en: 'First mission in preparation.', fr: 'Première mission en préparation.' })}</p>`;
+    list.innerHTML = `<p class="missions__empty">${t({ en: 'First project in preparation.', fr: 'Premier projet en préparation.' })}</p>`;
   }
   const mediaCount = i => {
     const n = (C.showroom || []).filter(it => it.src && it.mission === i + 1 && it.type !== 'link').length;
@@ -68,15 +68,15 @@
       </div>
       <div class="mission__body">
         <div class="mission__meta">
-          <span>${t({ en: 'Mission', fr: 'Mission' })} ${n}</span>
-          <span>${esc(p.domain)}</span>
+          <span>${t({ en: 'Project', fr: 'Projet' })} ${n}</span>
+          <span>${t(p.domain)}</span>
           <span>${t(p.cat)}</span>
           <span class="status ${st.cls}">${t(st)}</span>
         </div>
         <h3 class="mission__title">${t(p.title)}</h3>
         <p class="mission__outcome">${t(p.outcome)}</p>
         <div class="readout">${p.readout.map(r => `<div><span>${t(r.k)}</span><b>${t(r.v)}</b></div>`).join('')}</div>
-        <div class="chips">${p.stack.map(s => `<span class="chip">${fmt(s)}</span>`).join('')}</div>
+        <div class="chips">${p.stack.map(s => `<span class="chip">${t(s)}</span>`).join('')}</div>
         <button class="btn btn--red mission__cta" type="button" data-open="${i}">${t({ en: 'Case study', fr: 'Étude de cas' })}${mediaCount(i)} <span aria-hidden="true">→</span></button>
       </div>`;
     list.appendChild(el);
@@ -91,54 +91,51 @@
   }
   const emptyLine = () => `<p class="missions__empty">${t({ en: 'Coming soon.', fr: 'Bientôt.' })}</p>`;
 
-  /* ---------- showroom wall ---------- */
-  const wall = $('#wall'), SHOW = C.showroom || [];
-  const TYPE = { image: { en: 'Photo', fr: 'Photo' }, video: { en: 'Video', fr: 'Vidéo' }, link: { en: 'Link', fr: 'Lien' } };
-  if (!SHOW.length) wall.innerHTML = emptyLine();
-  SHOW.forEach((it, i) => {
-    const el = document.createElement(it.src ? (it.type === 'link' ? 'a' : 'button') : 'div');
-    el.className = 'tile reveal' + (it.src ? '' : ' tile--empty');
-    if (it.src && it.type === 'link') { el.href = it.src; el.target = '_blank'; el.rel = 'noopener'; }
-    if (it.src && it.type !== 'link') { el.type = 'button'; el.dataset.show = i; }
-    let media = '';
-    if (!it.src) media = `<span class="tile__drop">${t({ en: 'Drop file in', fr: 'Déposer le fichier dans' })}<br><code>assets/projects/</code></span>`;
-    else if (it.type === 'image') media = `<img src="${esc(it.src)}" alt="" loading="lazy">`;
-    else if (it.type === 'video') media = `<video src="${esc(it.src)}" muted loop playsinline preload="metadata"></video><span class="tile__play" aria-hidden="true">▶</span>`;
-    else media = `<span class="tile__drop tile__drop--link">↗</span>`;
-    el.innerHTML = `
-      <div class="tile__media">${media}</div>
-      <div class="tile__cap">
-        <span class="tile__meta">${t(TYPE[it.type] || TYPE.image)}${it.mission ? ` · ${t({ en: 'Mission', fr: 'Mission' })} ${String(it.mission).padStart(2, '0')}` : ''}</span>
-        <b>${t(it.title)}</b>
-        ${it.caption ? `<span>${t(it.caption)}</span>` : ''}
-      </div>`;
-    if (it.type === 'video' && it.src && !reduce) {
-      el.addEventListener('mouseenter', () => $('video', el).play().catch(() => {}));
-      el.addEventListener('mouseleave', () => $('video', el).pause());
-    }
-    wall.appendChild(el);
-  });
+  /* ---------- project media (shown inside each case study) ---------- */
+  const SHOW = C.showroom || [];
 
-  /* ---------- certifications ---------- */
+  /* ---------- diplomas & certifications carousel ---------- */
   const CSTAT = {
-    obtained: { cls: 'status--done', en: 'Obtained', fr: 'Obtenue' },
-    'in-progress': { cls: 'status--live', en: 'In progress', fr: 'En cours' },
-    planned: { cls: '', en: 'Planned', fr: 'Prévue' }
+    obtained: { cls: 'status--done', en: 'Obtained', fr: 'Obtenu' },
+    'in-progress': { cls: 'status--live', en: 'In progress', fr: 'En cours' }
   };
-  const certList = $('#certList'), CERTS = C.certifications || [];
-  certList.innerHTML = CERTS.length ? CERTS.map((c, i) => {
-    const st = CSTAT[c.status] || CSTAT.planned;
-    return `<article class="cert reveal">
-      <div class="cert__top"><span class="code">CERT-${String(i + 1).padStart(2, '0')}</span><span class="status ${st.cls}">${t(st)}</span></div>
-      <h3 class="cert__t">${t(c.title)}</h3>
-      <p class="cert__by">${t(c.issuer)}${c.date ? ` · ${fmt(c.date)}` : ''}</p>
-      ${c.score ? `<p class="cert__score">${t(c.score)}</p>` : ''}
-      <div class="cert__links">
-        ${proofBtn(c.file, { en: 'Certificate', fr: 'Certificat' })}
-        ${c.verify ? proofBtn(c.verify, { en: 'Verify', fr: 'Vérifier' }) : ''}
+  const KIND = {
+    diploma: { en: 'Diploma', fr: 'Diplôme' },
+    cert: { en: 'Certification', fr: 'Certification' },
+    test: { en: 'Language test', fr: 'Test de langue' }
+  };
+  const track = $('#credTrack'), CREDS = C.credentials || [];
+  track.innerHTML = CREDS.map((c, i) => {
+    const st = CSTAT[c.status];
+    const kind = KIND[c.kind] || KIND.cert;
+    const thumb = c.image
+      ? `<img src="${esc(c.image)}" alt="" loading="lazy">`
+      : `<span class="cred__ph"><b>${t(kind)}</b></span>`;
+    const media = c.file
+      ? `<a class="cred__media" href="${esc(c.file)}" target="_blank" rel="noopener" tabindex="-1">${thumb}</a>`
+      : `<div class="cred__media">${thumb}</div>`;
+    return `<article class="cred">
+      ${media}
+      <div class="cred__body">
+        <div class="cred__top"><span class="code">${t(kind)} · ${String(i + 1).padStart(2, '0')}</span>${st ? `<span class="status ${st.cls}">${t(st)}</span>` : ''}</div>
+        <h3 class="cred__t">${t(c.title)}</h3>
+        <p class="cred__by">${t(c.issuer)}${c.date ? ` · ${t(c.date)}` : ''}</p>
+        ${c.score ? `<p class="cred__score">${t(c.score)}</p>` : ''}
+        ${c.file || c.verify ? `<div class="cred__links">${c.file ? proofBtn(c.file, { en: 'Certificate', fr: 'Certificat' }) : ''}${c.verify ? proofBtn(c.verify, { en: 'Verify', fr: 'Vérifier' }) : ''}</div>` : ''}
       </div>
     </article>`;
-  }).join('') : emptyLine();
+  }).join('');
+  const credStep = () => { const c = $('.cred', track); return c ? c.getBoundingClientRect().width + 16 : 320; };
+  const prevBtn = $('#credPrev'), nextBtn = $('#credNext');
+  const updArrows = () => {
+    prevBtn.disabled = track.scrollLeft < 4;
+    nextBtn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  };
+  prevBtn.addEventListener('click', () => track.scrollBy({ left: -credStep(), behavior: reduce ? 'auto' : 'smooth' }));
+  nextBtn.addEventListener('click', () => track.scrollBy({ left: credStep(), behavior: reduce ? 'auto' : 'smooth' }));
+  track.addEventListener('scroll', updArrows, { passive: true });
+  addEventListener('resize', updArrows);
+  updArrows();
 
   /* ---------- languages (CEFR bar) ---------- */
   const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -165,7 +162,7 @@
   cursusList.innerHTML = CUR.map((c, i) => `
     <li class="cal ${CCLS[c.status] || ''}">
       <span class="cal__rd">R${String(i + 1).padStart(2, '0')}</span>
-      <span class="cal__yr">${fmt(c.years)}</span>
+      <span class="cal__yr">${t(c.years)}</span>
       <span class="cal__t"><b>${t(c.title)}</b><span class="cal__s">${t(c.school || '')}</span>${c.details ? `<span class="cal__d">${t(c.details)}</span>` : ''}</span>
       <span class="cal__p">${c.proof ? proofBtn(c.proof, { en: 'Diploma', fr: 'Diplôme' }) : ''}</span>
     </li>`).join('');
@@ -192,7 +189,7 @@
   const openModal = i => {
     const p = PROJECTS[i], n = String(i + 1).padStart(2, '0');
     mBody.innerHTML = `
-      <p class="m-meta">${t({ en: 'Mission', fr: 'Mission' })} ${n} · ${esc(p.domain)} · ${t(p.cat)}</p>
+      <p class="m-meta">${t({ en: 'Project', fr: 'Projet' })} ${n} · ${t(p.domain)} · ${t(p.cat)}</p>
       <h2 class="m-title" id="mTitle">${t(p.title)}</h2>
       <p class="mission__outcome">${t(p.outcome)}</p>
       ${p.image ? `<img class="m-img" src="${esc(p.image)}" alt="">` : ''}
@@ -210,20 +207,6 @@
     if (lastFocus) lastFocus.focus();
   };
   list.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openModal(+b.dataset.open); });
-  const openShow = i => {
-    const it = SHOW[i];
-    mBody.innerHTML = `
-      <p class="m-meta">Showroom${it.mission ? ` · ${t({ en: 'Mission', fr: 'Mission' })} ${String(it.mission).padStart(2, '0')}` : ''}</p>
-      <h2 class="m-title" id="mTitle">${t(it.title)}</h2>
-      ${it.caption ? `<p class="mission__outcome">${t(it.caption)}</p>` : ''}
-      ${it.type === 'video' ? `<video class="m-img" src="${esc(it.src)}" controls autoplay muted loop playsinline></video>` : `<img class="m-img" src="${esc(it.src)}" alt="">`}
-      ${it.mission && PROJECTS[it.mission - 1] ? `<button class="btn btn--red btn--sm" type="button" data-goto="${it.mission - 1}">${t({ en: 'Open the case study', fr: 'Ouvrir l\'étude de cas' })} →</button>` : ''}`;
-    lastFocus = document.activeElement;
-    modal.hidden = false; document.body.classList.add('locked');
-    $('#mClose').focus();
-  };
-  wall.addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (b) openShow(+b.dataset.show); });
-  mBody.addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) { const f = lastFocus; openModal(+b.dataset.goto); lastFocus = f; } });
   $('#mClose').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
@@ -243,27 +226,6 @@
     leds.forEach((l, k) => setTimeout(() => l.classList.toggle('on', k < lvl), reduce ? 0 : k * 70));
   };
 
-  /* ---------- stat counters ---------- */
-  const AUTO = {
-    missions: PROJECTS.filter(p => p.status === 'done').length,
-    certifications: (C.certifications || []).filter(c => c.status === 'obtained').length,
-    languages: (C.languages || []).filter(l => !/^\[.*\]$/.test(typeof l.name === 'string' ? l.name : l.name.en)).length
-  };
-  $$('.stat__n').forEach(s => {
-    if (s.dataset.from) { s.dataset.count = AUTO[s.dataset.from] || 0; s.textContent = '0'; return; }
-    if (s.dataset.count === '') s.innerHTML = '<span class="ph">[x]</span>';
-  });
-  const countUp = s => {
-    const end = +s.dataset.count; if (!end || reduce) { if (s.dataset.count !== '') s.textContent = end; return; }
-    const t0 = performance.now(), dur = 1200;
-    const step = now => {
-      const k = Math.min(1, (now - t0) / dur);
-      s.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
   /* ---------- start lights ---------- */
   const lights = $$('#lights span'), msg = $('#lightsMsg');
   let lightsDone = false;
@@ -275,13 +237,12 @@
   };
 
   /* ---------- reveal on scroll ---------- */
-  $$('.stat, .spec__group, .dom, .profile__text, .calendar, .quote__t, .contact__title').forEach(el => el.classList.add('reveal'));
+  $$('.spec__group, .profile__text, .calendar, .quote__t, .contact__title').forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target;
     el.classList.add('in');
     $$('.rev[data-target]', el).forEach(lightRev);
-    if (el.classList.contains('stat')) countUp($('.stat__n', el));
     if (el.id === 'lights') startSequence();
     io.unobserve(el);
   }), { threshold: .25 });
