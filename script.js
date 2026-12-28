@@ -63,7 +63,7 @@
     el.className = 'mission reveal';
     el.innerHTML = `
       <div class="mission__media">
-        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}
+        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy"${p.imageFit === 'contain' ? ' class="fit-contain"' : ''}>` : ''}
         <span class="mission__no" aria-hidden="true">${n}</span>
       </div>
       <div class="mission__body">

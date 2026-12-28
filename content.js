@@ -80,24 +80,25 @@ window.CONTENT = {
       domain: 'AIR',
       cat: { en: 'Machine learning · Aeroacoustics', fr: 'Machine learning · Aéroacoustique' },
       status: 'done',
-      image: '',
+      image: 'assets/projects/airfoil-pred-vs-measured.png',
+      imageFit: 'contain',
       title: { en: 'Airfoil noise prediction with machine learning', fr: 'Prédiction du bruit de profils d\'aile par machine learning' },
-      outcome: { en: 'A Random Forest trained on NASA wind-tunnel tests cut the error from 4.6 to 1.9 dB RMSE versus a linear regression (R² = 0.92).', fr: 'Un Random Forest entraîné sur des essais en soufflerie NASA réduit l\'erreur de 4,6 à 1,9 dB RMSE par rapport à une régression linéaire (R² = 0,92).' },
+      outcome: { en: 'A Random Forest trained on NASA wind-tunnel tests cuts the error from 4.6 to 1.9 dB RMSE versus a linear regression, and explains 92% of the variance (R² = 0.92).', fr: 'Un Random Forest entraîné sur des essais en soufflerie NASA réduit l\'erreur de 4,6 à 1,9 dB RMSE par rapport à une régression linéaire, et explique 92 % de la variance (R² = 0,92).' },
       readout: [
         { k: { en: 'Measurements', fr: 'Mesures' }, v: '1 503' },
         { k: 'RMSE', v: '4.6 → 1.9 dB' },
-        { k: 'R²', v: '0.92' }
+        { k: 'R²', v: '0.55 → 0.92' }
       ],
-      stack: ['Python', 'scikit-learn', 'Pandas', 'Random Forest'],
+      stack: ['Python', 'scikit-learn', 'Pandas', 'Seaborn', 'Random Forest'],
       sectors: {
-        brief: { en: 'Predict the sound pressure level of airfoils from NASA wind-tunnel measurements (1 503 tests).', fr: 'Prédire le niveau de pression acoustique de profils d\'aile à partir d\'essais en soufflerie NASA (1 503 mesures).' },
-        method: { en: 'Linear regression as the baseline, then a Random Forest model.', fr: 'Régression linéaire comme référence, puis un modèle Random Forest.' },
-        results: { en: 'RMSE reduced from 4.6 dB (linear regression) to 1.9 dB, with R² = 0.92.', fr: 'RMSE réduite de 4,6 dB (régression linéaire) à 1,9 dB, avec R² = 0,92.' },
-        next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
+        brief: { en: 'Predict the scaled sound pressure level (dB) of NACA 0012 airfoil sections from 5 wind-tunnel parameters: frequency, angle of attack, chord length, free-stream velocity and suction-side displacement thickness. Data: NASA tests, 1 503 measurements (UCI Airfoil Self-Noise).', fr: 'Prédire le niveau de pression acoustique (dB) de profils NACA 0012 à partir de 5 paramètres de soufflerie : fréquence, incidence, corde, vitesse de l\'écoulement et épaisseur de déplacement côté extrados. Données : essais NASA, 1 503 mesures (UCI Airfoil Self-Noise).' },
+        method: { en: 'Exploratory plots of each parameter against noise, then a 70/30 train/test split (1 052 / 451 points). Linear regression as the baseline, then a Random Forest whose number of trees was swept from 1 to 99 (final model: 96 trees).', fr: 'Graphiques exploratoires de chaque paramètre face au bruit, puis découpage apprentissage/test 70/30 (1 052 / 451 points). Régression linéaire comme référence, puis un Random Forest dont le nombre d\'arbres a été balayé de 1 à 99 (modèle final : 96 arbres).' },
+        results: { en: 'On the 451 test points: linear regression MAE 3.51 dB, RMSE 4.61 dB, R² 0.55. Random Forest MAE 1.36 dB, RMSE 1.9 to 2.0 dB, R² 0.92 (10 random seeds re-run, spread ±0.03 dB). Checked again with 5-fold cross-validation: R² 0.93, RMSE 1.77 dB. Displacement thickness (44%) and frequency (38%) drive most of the prediction.', fr: 'Sur les 451 points de test : régression linéaire MAE 3,51 dB, RMSE 4,61 dB, R² 0,55. Random Forest MAE 1,36 dB, RMSE 1,9 à 2,0 dB, R² 0,92 (relancé avec 10 graines aléatoires, écart ±0,03 dB). Vérifié aussi en validation croisée à 5 plis : R² 0,93, RMSE 1,77 dB. L\'épaisseur de déplacement (44 %) et la fréquence (38 %) pèsent le plus dans la prédiction.' },
+        next: { en: 'Pick the number of trees with cross-validation instead of the test set, fix the random seed, and compare with gradient boosting.', fr: 'Choisir le nombre d\'arbres par validation croisée plutôt que sur le jeu de test, fixer la graine aléatoire, et comparer avec du gradient boosting.' }
       },
       links: [
         { label: 'GitHub', href: 'https://github.com/Mamanouu/Airfoil-Noise-Prediction-ML' },
-        { label: { en: 'UCI dataset', fr: 'Jeu de données UCI' }, href: 'https://archive.ics.uci.edu/ml/datasets/Airfoil+Self-Noise' }
+        { label: { en: 'UCI dataset', fr: 'Jeu de données UCI' }, href: 'https://archive.ics.uci.edu/dataset/291/airfoil+self+noise' }
       ]
     },
     {
@@ -194,6 +195,10 @@ window.CONTENT = {
       title: { en: 'Flight simulator', fr: 'Simulateur de vol' }, caption: '' },
     { type: 'video', src: 'assets/projects/flight-sim-demo.mp4', mission: 1,
       title: { en: 'Flight simulator demo', fr: 'Démo du simulateur de vol' }, caption: '' },
+    { type: 'image', src: 'assets/projects/airfoil-pred-vs-measured.png', mission: 3,
+      title: { en: 'Predicted vs measured noise (test set)', fr: 'Bruit prédit vs mesuré (jeu de test)' }, caption: '' },
+    { type: 'image', src: 'assets/projects/airfoil-feature-importance.png', mission: 3,
+      title: { en: 'Feature importance', fr: 'Importance des paramètres' }, caption: '' },
     { type: 'image', src: 'assets/projects/cad-shahid.png', mission: 4,
       title: { en: 'Drone rebuilt from photos', fr: 'Drone reconstitué à partir de photos' }, caption: '' },
     { type: 'image', src: 'assets/projects/cad-shahid-2.png', mission: 4,

@@ -363,3 +363,12 @@ a.cred__media:hover img { transform: scale(1.04); }
 .carousel__btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
 .carousel__btn:disabled { opacity: .3; cursor: default; }
 .mission__media:not(:has(img)) { background: repeating-linear-gradient(115deg, #0d0d0f 0 34px, #111114 34px 68px); }
+
+/* project thumbnails: keep an offset from the screen edge */
+.mission__media { margin: clamp(18px, 2.4vw, 32px) 0 clamp(18px, 2.4vw, 32px) var(--pad); border: 1px solid var(--line); }
+.mission:nth-child(even) .mission__media { margin: clamp(18px, 2.4vw, 32px) var(--pad) clamp(18px, 2.4vw, 32px) 0; }
+.mission__media img.fit-contain { object-fit: contain; background: #0d0d0f; }
+.m-gallery img[src*="airfoil-"] { object-fit: contain; }
+@media (max-width: 1080px) {
+  .mission__media, .mission:nth-child(even) .mission__media { margin: 18px var(--pad) 0; }
+}
