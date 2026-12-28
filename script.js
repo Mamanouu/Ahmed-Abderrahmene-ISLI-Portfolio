@@ -3,7 +3,7 @@
   /* All content (projects, showroom, certifications, languages, cursus)
      lives in content.js. You should not need to edit this file. */
   const C = window.CONTENT || {};
-  const PROJECTS = C.projects || [];
+  const PROJECTS = (C.projects || []).filter(p => !p.hidden);
 
   /* ---------- helpers ---------- */
   const $ = (s, r = document) => r.querySelector(s);

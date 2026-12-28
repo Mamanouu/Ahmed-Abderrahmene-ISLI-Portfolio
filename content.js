@@ -26,7 +26,9 @@ window.CONTENT = {
 
   /* ---------- 01 · PROJECTS (full case studies) ----------
      domain: short label shown above the title
-     status: 'planned' | 'live' (in progress) | 'done'                       */
+     status: 'planned' | 'live' (in progress) | 'done'
+     hidden: true keeps a project in this file without showing it (put hidden ones LAST,
+     so the media 'mission' numbers below stay right)                      */
   projects: [
     {
       domain: 'AIR',
@@ -99,8 +101,30 @@ window.CONTENT = {
       ]
     },
     {
+      domain: 'AIR',
+      cat: { en: 'CAD · Reverse engineering', fr: 'CAO · Rétro-ingénierie' },
+      status: 'done',
+      image: 'assets/projects/cad-shahid.png',
+      title: { en: 'CAD & reverse engineering', fr: 'CAO et rétro-ingénierie' },
+      outcome: { en: 'Mechanical parts designed in CAD, and aircraft and drones reverse-engineered from photos.', fr: 'Pièces mécaniques conçues en CAO, et avions et drones reconstitués à partir de photos.' },
+      readout: [
+        { k: { en: 'Date', fr: 'Date' }, v: { en: 'Sep 2024', fr: 'Sept. 2024' } },
+        { k: { en: 'Tools', fr: 'Outils' }, v: 'SolidWorks · CATIA V5' },
+        { k: { en: 'Models', fr: 'Modèles' }, v: { en: 'Drone, Cessna, rod, shaft', fr: 'Drone, Cessna, bielle, arbre' } }
+      ],
+      stack: ['SolidWorks', 'CATIA V5', { en: 'Reverse engineering', fr: 'Rétro-ingénierie' }],
+      sectors: {
+        brief: { en: 'Model mechanical parts (connecting rod, shaft) and rebuild aircraft and drones in 3D from photos only.', fr: 'Modéliser des pièces mécaniques (bielle, arbre) et reconstruire des avions et drones en 3D à partir de photos uniquement.' },
+        method: { en: '[How you scaled the photos, sketched the main sections and built the surfaces]', fr: '[Comment tu as mis les photos à l\'échelle, esquissé les sections principales et construit les surfaces]' },
+        results: { en: '[What was produced: parts, assemblies, renders, animation]', fr: '[Ce qui a été produit : pièces, assemblages, rendus, animation]' },
+        next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
+      },
+      links: []
+    },
+    {
       domain: { en: 'MECH', fr: 'MÉCA' },
       cat: { en: 'CAD · Sizing · L3 project', fr: 'CAO · Dimensionnement · Projet de L3' },
+      hidden: true, // hidden for now: set to false (or delete this line) to show it again
       status: 'done',
       image: '',
       title: { en: 'Gripper system designed in CATIA V5', fr: 'Conception d\'un système préhenseur sous CATIA V5' },
@@ -122,6 +146,7 @@ window.CONTENT = {
     {
       domain: { en: 'MECH', fr: 'MÉCA' },
       cat: { en: 'Strength of materials · Test', fr: 'RDM · Essais' },
+      hidden: true, // hidden for now: set to false (or delete this line) to show it again
       status: 'done',
       image: '',
       title: { en: 'Bending study of a jib bracket', fr: 'Étude d\'une potence en flexion' },
@@ -136,27 +161,6 @@ window.CONTENT = {
         brief: { en: 'Strength of materials lab (2026): find the displacements of a jib bracket loaded in bending with 400 N.', fr: 'Travaux pratiques de RDM (2026) : déterminer les déplacements d\'une potence chargée en flexion à 400 N.' },
         method: { en: 'Same case solved three ways: analytical calculation, RDM7 software and a Python script.', fr: 'Même cas résolu de trois façons : calcul analytique, logiciel RDM7 et script Python.' },
         results: { en: 'The three methods agree. They were then compared with test-bench measurements and the gaps were analysed.', fr: 'Les trois méthodes concordent. Elles ont ensuite été comparées aux mesures sur banc d\'essai, avec analyse des écarts.' },
-        next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
-      },
-      links: []
-    },
-    {
-      domain: 'AIR',
-      cat: { en: 'CAD · Reverse engineering', fr: 'CAO · Rétro-ingénierie' },
-      status: 'done',
-      image: 'assets/projects/cad-shahid.png',
-      title: { en: 'CAD & reverse engineering', fr: 'CAO et rétro-ingénierie' },
-      outcome: { en: 'Mechanical parts designed in CAD, and aircraft and drones reverse-engineered from photos.', fr: 'Pièces mécaniques conçues en CAO, et avions et drones reconstitués à partir de photos.' },
-      readout: [
-        { k: { en: 'Date', fr: 'Date' }, v: { en: 'Sep 2024', fr: 'Sept. 2024' } },
-        { k: { en: 'Tools', fr: 'Outils' }, v: 'SolidWorks · CATIA V5' },
-        { k: { en: 'Models', fr: 'Modèles' }, v: { en: 'Drone, Cessna, rod, shaft', fr: 'Drone, Cessna, bielle, arbre' } }
-      ],
-      stack: ['SolidWorks', 'CATIA V5', { en: 'Reverse engineering', fr: 'Rétro-ingénierie' }],
-      sectors: {
-        brief: { en: 'Model mechanical parts (connecting rod, shaft) and rebuild aircraft and drones in 3D from photos only.', fr: 'Modéliser des pièces mécaniques (bielle, arbre) et reconstruire des avions et drones en 3D à partir de photos uniquement.' },
-        method: { en: '[How you scaled the photos, sketched the main sections and built the surfaces]', fr: '[Comment tu as mis les photos à l\'échelle, esquissé les sections principales et construit les surfaces]' },
-        results: { en: '[What was produced: parts, assemblies, renders, animation]', fr: '[Ce qui a été produit : pièces, assemblages, rendus, animation]' },
         next: { en: '[Next iteration]', fr: '[Prochaine itération]' }
       },
       links: []
@@ -190,15 +194,15 @@ window.CONTENT = {
       title: { en: 'Flight simulator', fr: 'Simulateur de vol' }, caption: '' },
     { type: 'video', src: 'assets/projects/flight-sim-demo.mp4', mission: 2,
       title: { en: 'Flight simulator demo', fr: 'Démo du simulateur de vol' }, caption: '' },
-    { type: 'image', src: 'assets/projects/cad-shahid.png', mission: 6,
+    { type: 'image', src: 'assets/projects/cad-shahid.png', mission: 4,
       title: { en: 'Drone rebuilt from photos', fr: 'Drone reconstitué à partir de photos' }, caption: '' },
-    { type: 'image', src: 'assets/projects/cad-shahid-2.png', mission: 6,
+    { type: 'image', src: 'assets/projects/cad-shahid-2.png', mission: 4,
       title: { en: 'Drone, second view', fr: 'Drone, seconde vue' }, caption: '' },
-    { type: 'video', src: 'assets/projects/cad-cessna.mp4', mission: 6,
+    { type: 'video', src: 'assets/projects/cad-cessna.mp4', mission: 4,
       title: { en: 'Cessna rebuilt from photos', fr: 'Cessna reconstitué à partir de photos' }, caption: '' },
-    { type: 'image', src: 'assets/projects/cad-connecting-rod.png', mission: 6,
+    { type: 'image', src: 'assets/projects/cad-connecting-rod.png', mission: 4,
       title: { en: 'Connecting rod', fr: 'Bielle' }, caption: '' },
-    { type: 'image', src: 'assets/projects/cad-shaft.png', mission: 6,
+    { type: 'image', src: 'assets/projects/cad-shaft.png', mission: 4,
       title: { en: 'Shaft', fr: 'Arbre' }, caption: '' }
   ],
 
