@@ -32,29 +32,6 @@ window.CONTENT = {
   projects: [
     {
       domain: 'AIR',
-      cat: { en: 'Embedded · Telemetry · Ground station', fr: 'Embarqué · Télémesure · Station sol' },
-      status: 'done',
-      image: 'assets/projects/rocket-avionics-bay.png',
-      title: { en: 'Scientific rocket avionics & ground station · Vega Aerospace Team', fr: 'Avionique et station sol d\'une fusée scientifique · Vega Aerospace Team' },
-      outcome: { en: 'Preliminary design of the rocket and its recovery system, onboard C++ software and a Python ground station.', fr: 'Conception préliminaire de la fusée et de son système de récupération, logiciel embarqué C++ et station sol Python.' },
-      readout: [
-        { k: { en: 'Period', fr: 'Période' }, v: { en: 'Sep 2024 – Jun 2025', fr: 'Sept. 2024 – juin 2025' } },
-        { k: { en: 'Onboard', fr: 'Embarqué' }, v: 'C++' },
-        { k: { en: 'Ground', fr: 'Sol' }, v: 'Python' }
-      ],
-      stack: ['C++', 'Python', 'Telemetry', 'GPS', 'IMU'],
-      sectors: {
-        brief: { en: 'Preliminary design and sizing of a scientific rocket and its recovery system, with its avionics and a ground station.', fr: 'Conception et dimensionnement préliminaires d\'une fusée scientifique et de son système de récupération, avec son avionique et une station sol.' },
-        method: { en: 'Onboard C++ software (rocket / nano-sat): telemetry, apogee detection, parachute deployment and data logging. Python ground station: real-time 3D attitude, altitude and GPS, plus manual commands for emergencies.', fr: 'Logiciel embarqué C++ (fusée / nano-sat) : télémétrie, apogée, parachutes, enregistrement. Station sol Python : attitude 3D, altitude et GPS en temps réel, et commandes manuelles en cas d\'urgence.' },
-        results: { en: '[Flight / test results]', fr: '[Résultats de vol / d\'essais]' },
-        next: { en: '[What I would improve next time]', fr: '[Ce que j\'améliorerais la prochaine fois]' }
-      },
-      links: [
-        { label: 'GitHub', href: 'https://github.com/Mamanouu/Scientific-Rokcet-Ground-Control-Station' }
-      ]
-    },
-    {
-      domain: 'AIR',
       cat: { en: 'Flight dynamics · Simulation', fr: 'Dynamique du vol · Simulation' },
       status: 'live',
       image: 'assets/projects/flight-sim.png',
@@ -74,6 +51,29 @@ window.CONTENT = {
       },
       links: [
         { label: 'GitHub', href: 'https://github.com/Mamanouu/Small-unmanned-aircraft-theory-and-practice/tree/main' }
+      ]
+    },
+    {
+      domain: 'AIR',
+      cat: { en: 'Embedded · Telemetry · Ground station', fr: 'Embarqué · Télémesure · Station sol' },
+      status: 'done',
+      image: 'assets/projects/rocket-avionics-bay.png',
+      title: { en: 'Scientific rocket avionics & ground station · Vega Aerospace Team', fr: 'Avionique et station sol d\'une fusée scientifique · Vega Aerospace Team' },
+      outcome: { en: 'Preliminary design of the rocket and its recovery system, onboard C++ software and a Python ground station.', fr: 'Conception préliminaire de la fusée et de son système de récupération, logiciel embarqué C++ et station sol Python.' },
+      readout: [
+        { k: { en: 'Period', fr: 'Période' }, v: { en: 'Sep 2024 – Jun 2025', fr: 'Sept. 2024 – juin 2025' } },
+        { k: { en: 'Onboard', fr: 'Embarqué' }, v: 'C++' },
+        { k: { en: 'Ground', fr: 'Sol' }, v: 'Python' }
+      ],
+      stack: ['C++', 'Python', 'Telemetry', 'GPS', 'IMU'],
+      sectors: {
+        brief: { en: 'Preliminary design and sizing of a scientific rocket and its recovery system, with its avionics and a ground station.', fr: 'Conception et dimensionnement préliminaires d\'une fusée scientifique et de son système de récupération, avec son avionique et une station sol.' },
+        method: { en: 'Onboard C++ software (rocket / nano-sat): telemetry, apogee detection, parachute deployment and data logging. Python ground station: real-time 3D attitude, altitude and GPS, plus manual commands for emergencies.', fr: 'Logiciel embarqué C++ (fusée / nano-sat) : télémétrie, apogée, parachutes, enregistrement. Station sol Python : attitude 3D, altitude et GPS en temps réel, et commandes manuelles en cas d\'urgence.' },
+        results: { en: '[Flight / test results]', fr: '[Résultats de vol / d\'essais]' },
+        next: { en: '[What I would improve next time]', fr: '[Ce que j\'améliorerais la prochaine fois]' }
+      },
+      links: [
+        { label: 'GitHub', href: 'https://github.com/Mamanouu/Scientific-Rokcet-Ground-Control-Station' }
       ]
     },
     {
@@ -172,27 +172,27 @@ window.CONTENT = {
      src:  file path
      mission: number of the related project (1, 2, 3… in the list above)   */
   showroom: [
-    { type: 'image', src: 'assets/projects/rocket-avionics-bay.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-avionics-bay.png', mission: 2,
       title: { en: 'Avionics bay', fr: 'Baie avionique' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-avionics-bay-2.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-avionics-bay-2.png', mission: 2,
       title: { en: 'Avionics bay, second view', fr: 'Baie avionique, seconde vue' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-flight-computer.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-flight-computer.png', mission: 2,
       title: { en: 'Flight computer', fr: 'Calculateur de vol' }, caption: '' },
-    { type: 'video', src: 'assets/projects/rocket-imu-test.mp4', mission: 1,
+    { type: 'video', src: 'assets/projects/rocket-imu-test.mp4', mission: 2,
       title: { en: 'IMU test', fr: 'Essai IMU' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-gcs-box.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-gcs-box.png', mission: 2,
       title: { en: 'Ground station box', fr: 'Boîtier de la station sol' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-gcs-box-2.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-gcs-box-2.png', mission: 2,
       title: { en: 'Ground station box, second view', fr: 'Boîtier de la station sol, seconde vue' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-gcs-gui.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-gcs-gui.png', mission: 2,
       title: { en: 'Ground station interface', fr: 'Interface de la station sol' }, caption: '' },
-    { type: 'image', src: 'assets/projects/rocket-gcs-gui-2.png', mission: 1,
+    { type: 'image', src: 'assets/projects/rocket-gcs-gui-2.png', mission: 2,
       title: { en: 'Ground station interface, second view', fr: 'Interface de la station sol, seconde vue' }, caption: '' },
-    { type: 'video', src: 'assets/projects/rocket-gcs-demo.mp4', mission: 1,
+    { type: 'video', src: 'assets/projects/rocket-gcs-demo.mp4', mission: 2,
       title: { en: 'Ground station demo', fr: 'Démo de la station sol' }, caption: '' },
-    { type: 'image', src: 'assets/projects/flight-sim.png', mission: 2,
+    { type: 'image', src: 'assets/projects/flight-sim.png', mission: 1,
       title: { en: 'Flight simulator', fr: 'Simulateur de vol' }, caption: '' },
-    { type: 'video', src: 'assets/projects/flight-sim-demo.mp4', mission: 2,
+    { type: 'video', src: 'assets/projects/flight-sim-demo.mp4', mission: 1,
       title: { en: 'Flight simulator demo', fr: 'Démo du simulateur de vol' }, caption: '' },
     { type: 'image', src: 'assets/projects/cad-shahid.png', mission: 4,
       title: { en: 'Drone rebuilt from photos', fr: 'Drone reconstitué à partir de photos' }, caption: '' },
