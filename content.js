@@ -124,6 +124,31 @@ window.CONTENT = {
     },
     {
       domain: { en: 'MECH', fr: 'MÉCA' },
+      cat: { en: 'CAM · CNC machining · Process planning', fr: 'FAO · Usinage CN · Gamme' },
+      status: 'done',
+      image: 'assets/projects/rotor-cam-finish.jpg',
+      title: { en: 'CNC machining of a Wankel turbine rotor (CAM)', fr: 'Usinage CN du rotor d\'une turbine Wankel (FAO)' },
+      outcome: { en: 'Process plan in 2 phases and Sinumerik 840D sl programs for an aluminium 2017A rotor, from an 80×80×25 blank to a 14 mm part, simulated in SinuTrain.', fr: 'Gamme en 2 phases et programmes Sinumerik 840D sl pour un rotor en aluminium 2017A, d\'un brut 80×80×25 à une pièce de 14 mm d\'épaisseur, simulés sous SinuTrain.' },
+      readout: [
+        { k: { en: 'Phases', fr: 'Phases' }, v: '2' },
+        { k: { en: 'Operations', fr: 'Opérations' }, v: '19' },
+        { k: { en: 'Key fit', fr: 'Ajustement clé' }, v: 'Ø26 H7' }
+      ],
+      stack: ['Sinumerik 840D sl', 'SinuTrain', { en: '3-axis milling', fr: 'Fraisage 3 axes' }, { en: 'Phase sheets', fr: 'Contrats de phase' }],
+      sectors: {
+        brief: { en: 'Machine the rotor of a Wankel turbine in aluminium 2017A from an 80×80×25 mm blank, following the drawing (ISO 8015, ISO 2768-mK): Ø26 H7 bore, Ø44 H10 pocket, three M8 tapped holes, flatness 0.03 and position tolerances to datums A and B.', fr: 'Usiner le rotor d\'une turbine Wankel en aluminium 2017A à partir d\'un brut 80×80×25 mm, selon le plan (ISO 8015, ISO 2768-mK) : alésage Ø26 H7, poche Ø44 H10, trois taraudages M8, planéité 0,03 et tolérances de position par rapport aux références A et B.' },
+        method: { en: 'Phase 10 (17 operations): blank on parallels in a vice, part origin at the centre of the Ø26 H7 bore. Face milling, outer contour (R80) roughing and finishing, chamfers, centre drilling, Ø6.75 drilling and M8×1.25 tapping, Ø21 drilling, Ø26 H7 and Ø22 circular pockets, Ø44 H10 pocket with R10. Phase 20 (2 operations): part flipped onto face A, bottom face milled in 2 passes of 5 mm to bring it to 14 mm. Cutting data set for each tool (e.g. Ø66 face mill Vc 300 m/min, N 1447 rpm, fz 0.15 mm/tooth).', fr: 'Phase 10 (17 opérations) : brut sur parallèles en étau, origine pièce au centre de l\'alésage Ø26 H7. Surfaçage, contour extérieur (R80) ébauche et finition, chanfreins, centrages, perçage Ø6,75 et taraudage M8×1,25, perçage Ø21, poches circulaires Ø26 H7 et Ø22, poche Ø44 H10 avec R10. Phase 20 (2 opérations) : pièce retournée sur la face A, surfaçage de la face inférieure en 2 passes de 5 mm pour la mise à 14 mm. Conditions de coupe fixées pour chaque outil (ex. fraise à surfacer Ø66 : Vc 300 m/min, N 1447 tr/min, fz 0,15 mm/dt).' },
+        results: { en: 'Two phase sheets and the CNC programs, checked by full 3D simulation in SinuTrain (video).', fr: 'Deux contrats de phase et les programmes CN, vérifiés par simulation 3D complète sous SinuTrain (vidéo).' },
+        next: { en: '[Machining on the real machine, measurements of the H7 bore]', fr: '[Usinage sur machine réelle, contrôle de l\'alésage H7]' }
+      },
+      links: [
+        { label: { en: 'Phase 10 sheet (PDF)', fr: 'Contrat de phase 10 (PDF)' }, href: 'assets/projects/rotor-contrat-phase-10.pdf' },
+        { label: { en: 'Phase 20 sheet (PDF)', fr: 'Contrat de phase 20 (PDF)' }, href: 'assets/projects/rotor-contrat-phase-20.pdf' },
+        { label: { en: 'Drawing (PDF)', fr: 'Plan (PDF)' }, href: 'assets/projects/rotor-plan.pdf' }
+      ]
+    },
+    {
+      domain: { en: 'MECH', fr: 'MÉCA' },
       cat: { en: 'CAD · Sizing · L3 project', fr: 'CAO · Dimensionnement · Projet de L3' },
       hidden: true, // hidden for now: set to false (or delete this line) to show it again
       status: 'done',
@@ -208,7 +233,13 @@ window.CONTENT = {
     { type: 'image', src: 'assets/projects/cad-connecting-rod.png', mission: 4,
       title: { en: 'Connecting rod', fr: 'Bielle' }, caption: '' },
     { type: 'image', src: 'assets/projects/cad-shaft.png', mission: 4,
-      title: { en: 'Shaft', fr: 'Arbre' }, caption: '' }
+      title: { en: 'Shaft', fr: 'Arbre' }, caption: '' },
+    { type: 'video', src: 'assets/projects/rotor-sinutrain-sim.mp4', mission: 5,
+      title: { en: 'SinuTrain machining simulation', fr: 'Simulation d\'usinage SinuTrain' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rotor-cam-contour.jpg', mission: 5,
+      title: { en: 'Outer contour roughing', fr: 'Ébauche du contour extérieur' }, caption: '' },
+    { type: 'image', src: 'assets/projects/rotor-drawing.png', mission: 5,
+      title: { en: 'Part drawing', fr: 'Plan de la pièce' }, caption: '' }
   ],
 
   /* ---------- DIPLOMAS & CERTIFICATIONS (scrolling carousel) ----------
